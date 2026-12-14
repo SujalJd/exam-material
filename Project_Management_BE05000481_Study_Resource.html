@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Management (BE05000481) — Complete Exam Study Resource & PYQ Analysis</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #4b5563;
+    --border: #e5e7eb;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --high-bg: #fef2f2;
+    --high-text: #991b1b;
+    --high-border: #fecaca;
+    --med-bg: #fffbeb;
+    --med-text: #92400e;
+    --med-border: #fde68a;
+    --low-bg: #f3f4f6;
+    --low-text: #374151;
+    --low-border: #d1d5db;
+    --exam-bg: #f8fafc;
+    --exam-border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 1.5rem 1rem 1rem;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  header h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.9;
+  }
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+    align-items: center;
+  }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+  .nav-btn.active { background: var(--primary); color: #fff; }
+  .section { display: none; padding: 1.75rem 0 3rem; }
+  .section.active { display: block; }
+  h2 {
+    color: var(--primary);
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  h3 {
+    color: #111827;
+    font-size: 1.15rem;
+    margin-top: 1.25rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background: var(--surface);
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 600; color: #1e293b; }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-high { background: var(--high-bg); color: var(--high-text); border: 1px solid var(--high-border); }
+  .badge-med { background: var(--med-bg); color: var(--med-text); border: 1px solid var(--med-border); }
+  .badge-low { background: var(--low-bg); color: var(--low-text); border: 1px solid var(--low-border); }
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .filter-bar input[type="text"] {
+    flex: 1 1 220px;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.9rem;
+  }
+  .filter-bar select, .filter-bar button {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .filter-bar button {
+    background: #f1f5f9;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .filter-bar button:hover { background: #e2e8f0; }
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .q-meta {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .q-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.85rem;
+  }
+  .teach-block {
+    margin-bottom: 0.9rem;
+  }
+  .teach-label {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+  .exam-answer {
+    background: var(--exam-bg);
+    border-left: 4px solid var(--primary);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    margin-top: 0.75rem;
+  }
+  .exam-answer-header {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .diagram-box {
+    margin: 0.9rem 0;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+  .unit-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .unit-pill {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .unit-pill.active, .unit-pill:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .revision-box {
+    background: var(--accent-light);
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    margin: 1.5rem 0;
+  }
+  .revision-box h3 { color: var(--accent); margin-top: 0; }
+  .callout {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+    margin: 1rem 0;
+  }
+  code, pre {
+    background: #f1f5f9;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88rem;
+  }
+  @media print {
+    nav, .filter-bar, .unit-pills { display: none !important; }
+    .section { display: block !important; }
+    .q-block { break-inside: avoid; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Project Management (BE05000481) — Exam Study &amp; PYQ Mastery Guide</h1>
+    <p>Gujarat Technological University (GTU) | Latest Syllabus (w.e.f. 2025–26) Mapped Against 8 PYQ Papers (Winter 2021 – Summer 2026)</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <button class="nav-btn active" onclick="showTab('overview', this)">1. Overview &amp; Trends</button>
+    <button class="nav-btn" onclick="showTab('all-qa', this)">2. All Questions &amp; Solutions</button>
+    <button class="nav-btn" onclick="showTab('unit-study', this)">3. Unit-wise Study</button>
+    <button class="nav-btn" onclick="showTab('important', this)">4. Last-Minute High-Priority</button>
+    <button class="nav-btn" onclick="showTab('excluded', this)">5. Excluded Questions</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1: OVERVIEW -->
+  <section id="overview" class="section active">
+    <h2>1. Document Analysis &amp; Syllabus Mapping Overview</h2>
+    <div class="callout">
+      <strong>Syllabus Note:</strong> The authoritative syllabus provided is <strong>BE05000481 (Project Management, w.e.f. 2025–26)</strong>, while the 8 uploaded question papers belong to the older subject code <strong>3171506</strong> (Winter 2021, Summer 2022, Winter 2022, Summer 2023, Winter 2023, Summer 2024, Winter 2024, Summer 2025, and Summer 2026 — note: 8 papers total; Winter 2025 is not in the uploaded PDF). Every sub-question across all 8 papers (total 226 sub-questions) has been verified, deduplicated into conceptual &amp; exact topics, and mapped strictly against the 5 units of BE05000481.
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num">226</div><div class="stat-label">Total PYQ Sub-questions Analysed (8 Papers)</div></div>
+      <div class="stat-box"><div class="stat-num">216</div><div class="stat-label">Included &amp; Partially Included Appearances</div></div>
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-label">Excluded Appearances (Out of Latest Syllabus)</div></div>
+      <div class="stat-box"><div class="stat-num">68</div><div class="stat-label">Unique Syllabus-Aligned Questions</div></div>
+      <div class="stat-box"><div class="stat-num">31</div><div class="stat-label">HIGH Priority Questions</div></div>
+      <div class="stat-box"><div class="stat-num">70</div><div class="stat-label">ESE Exam Marks (GTU Pattern)</div></div>
+    </div>
+
+    <h3>Unit-wise PYQ Distribution (BE05000481 Latest Syllabus)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Unit</th>
+          <th>Unit Title (BE05000481)</th>
+          <th>Teaching Hrs</th>
+          <th>Unique Questions</th>
+          <th>Total PYQ Appearances</th>
+          <th>Priority Breakdown</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Unit 1</strong></td>
+          <td>Project Management (Fundamentals, Life Cycle, Portfolio, Formulation)</td>
+          <td>8 hrs</td>
+          <td>11</td>
+          <td>39</td>
+          <td>6 High · 3 Med · 2 Low</td>
+        </tr>
+        <tr>
+          <td><strong>Unit 2</strong></td>
+          <td>Organizing and Planning the Project (PM Roles, Org Structures, WBS, Plan)</td>
+          <td>12 hrs</td>
+          <td>16</td>
+          <td>53</td>
+          <td>8 High · 5 Med · 3 Low</td>
+        </tr>
+        <tr>
+          <td><strong>Unit 3</strong></td>
+          <td>Budgeting the Project (Budgeting Methods, Cost Estimation, Uncertainty &amp; Risk)</td>
+          <td>6 hrs</td>
+          <td>12</td>
+          <td>36</td>
+          <td>5 High · 4 Med · 3 Low</td>
+        </tr>
+        <tr>
+          <td><strong>Unit 4</strong></td>
+          <td>Project Network Theory (Gantt, PERT/CPM, Simulation, Resources, Crashing)</td>
+          <td>12 hrs</td>
+          <td>17</td>
+          <td>52</td>
+          <td>7 High · 6 Med · 4 Low</td>
+        </tr>
+        <tr>
+          <td><strong>Unit 5</strong></td>
+          <td>Monitoring and Controlling the Project (Control Cycle, EVA, Scope Creep, Audit, Termination)</td>
+          <td>7 hrs</td>
+          <td>12</td>
+          <td>36</td>
+          <td>5 High · 5 Med · 2 Low</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="diagram-box">
+      <svg width="680" height="210" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
+        <text x="340" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Unit-wise Verified PYQ Appearances vs. Unique Questions (8 GTU Papers)</text>
+        <!-- Axes -->
+        <line x1="70" y1="165" x2="640" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="70" y1="35" x2="70" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Gridlines -->
+        <line x1="70" y1="115" x2="640" y2="115" stroke="#e2e8f0" stroke-dasharray="4"/>
+        <line x1="70" y1="65" x2="640" y2="65" stroke="#e2e8f0" stroke-dasharray="4"/>
+        <text x="60" y="168" text-anchor="end" font-size="11" fill="#475569">0</text>
+        <text x="60" y="118" text-anchor="end" font-size="11" fill="#475569">25</text>
+        <text x="60" y="68" text-anchor="end" font-size="11" fill="#475569">50</text>
+        <!-- Unit 1: 39 total, 11 unique -->
+        <rect x="100" y="87" width="32" height="78" fill="#1e3a8a"/>
+        <text x="116" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">39</text>
+        <rect x="136" y="143" width="32" height="22" fill="#0f766e"/>
+        <text x="152" y="138" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">11</text>
+        <text x="134" y="182" text-anchor="middle" font-size="11" fill="#1f2937">Unit 1</text>
+        <!-- Unit 2: 53 total, 16 unique -->
+        <rect x="210" y="59" width="32" height="106" fill="#1e3a8a"/>
+        <text x="226" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">53</text>
+        <rect x="246" y="133" width="32" height="32" fill="#0f766e"/>
+        <text x="262" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">16</text>
+        <text x="244" y="182" text-anchor="middle" font-size="11" fill="#1f2937">Unit 2</text>
+        <!-- Unit 3: 36 total, 12 unique -->
+        <rect x="320" y="93" width="32" height="72" fill="#1e3a8a"/>
+        <text x="336" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">36</text>
+        <rect x="356" y="141" width="32" height="24" fill="#0f766e"/>
+        <text x="372" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">12</text>
+        <text x="354" y="182" text-anchor="middle" font-size="11" fill="#1f2937">Unit 3</text>
+        <!-- Unit 4: 52 total, 17 unique -->
+        <rect x="430" y="61" width="32" height="104" fill="#1e3a8a"/>
+        <text x="446" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">52</text>
+        <rect x="466" y="131" width="32" height="34" fill="#0f766e"/>
+        <text x="482" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">17</text>
+        <text x="464" y="182" text-anchor="middle" font-size="11" fill="#1f2937">Unit 4</text>
+        <!-- Unit 5: 36 total, 12 unique -->
+        <rect x="540" y="93" width="32" height="72" fill="#1e3a8a"/>
+        <text x="556" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">36</text>
+        <rect x="576" y="141" width="32" height="24" fill="#0f766e"/>
+        <text x="592" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">12</text>
+        <text x="574" y="182" text-anchor="middle" font-size="11" fill="#1f2937">Unit 5</text>
+        <!-- Legend -->
+        <rect x="210" y="193" width="12" height="12" fill="#1e3a8a"/>
+        <text x="227" y="203" font-size="11" fill="#334155">Total PYQ Appearances</text>
+        <rect x="380" y="193" width="12" height="12" fill="#0f766e"/>
+        <text x="397" y="203" font-size="11" fill="#334155">Unique Questions</text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Verified PYQ appearance distribution across the 5 units of BE05000481. Units 2 and 4 carry the highest weightage (12 teaching hours each and 50+ appearances each).</div>
+    </div>
+
+    <h3>Top Most Repeated Questions Across GTU Papers</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Question / Topic</th>
+          <th>Unit</th>
+          <th>Marks</th>
+          <th>Years Appeared &amp; Repetition</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Work Breakdown Structure (WBS): Concept, characteristics, forms &amp; Gozinto tree</td>
+          <td>Unit 2</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, W22, S23, W23, S24, W24, S25, S26 | Conceptual: 11 times | Exact: 3 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Differentiate between Project Management and General Management</td>
+          <td>Unit 1</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, W23, W24, S25, S26 | Repeated: 6 times (5 Exact)</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Roles and Responsibilities of a Project Manager (and PM Selection Criteria)</td>
+          <td>Unit 2</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, S23, W23, S24, W24, S25, S26 | Conceptual: 10 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Earned Value Analysis (EVA) &amp; Earned Value Chart with Diagram</td>
+          <td>Unit 5</td>
+          <td>4–7</td>
+          <td>Asked: W21, W22, S23, W23, S24, W24, S26 | Repeated: 7 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Scope Creep: Definition, causes, and Change Control process</td>
+          <td>Unit 5</td>
+          <td>3–7</td>
+          <td>Asked: W21, W22, S23, W23, W24, S26 | Repeated: 6 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Project Portfolio Process (Steps) &amp; Project Selection Methods</td>
+          <td>Unit 1</td>
+          <td>4–7</td>
+          <td>Asked: W21, S22, W22, S24, S25, S26 | Repeated: 6 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Methods of Budgeting (Top-down vs. Bottom-up) &amp; Budget Uncertainty</td>
+          <td>Unit 3</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, W22, S23, W23, S24, W24, S25, S26 | Conceptual: 12 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Resource Loading, Resource Leveling &amp; Factors Affecting Resource Loading</td>
+          <td>Unit 4</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, W22, S23, W23, S24, W24, S25, S26 | Conceptual: 11 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>PERT vs. CPM, Gantt Chart, and Network Critical Path Numericals</td>
+          <td>Unit 4</td>
+          <td>3–7</td>
+          <td>Asked: W21, S22, W22, S23, W23, S24, W24, S25, S26 | Conceptual: 15 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td>Project Termination: Factors and Types (Extinction, Addition, Integration, Starvation)</td>
+          <td>Unit 5</td>
+          <td>3–7</td>
+          <td>Asked: W21, W22, S23, W23, S24, W24, S25, S26 | Repeated: 8 times</td>
+          <td><span class="badge badge-high">HIGH</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 2: ALL QUESTIONS & SOLUTIONS -->
+  <section id="all-qa" class="section">
+    <h2>2. Complete Question Bank &amp; Step-by-Step Solutions</h2>
+    <p>Every included and partially included PYQ is solved using the <strong>Teach First &rarr; Detailed Explanation &rarr; Exam-Ready Answer</strong> method so you can learn from zero background and reproduce high-scoring answers in the GTU exam.</p>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search question wording, topic, or keywords (e.g., WBS, PERT, Earned Value, Crashing)..." oninput="filterQuestions()">
+      <select id="unitFilter" onchange="filterQuestions()">
+        <option value="ALL">All Units</option>
+        <option value="Unit 1">Unit 1: Project Management</option>
+        <option value="Unit 2">Unit 2: Organizing &amp; Planning</option>
+        <option value="Unit 3">Unit 3: Budgeting</option>
+        <option value="Unit 4">Unit 4: Network Theory</option>
+        <option value="Unit 5">Unit 5: Monitoring &amp; Control</option>
+      </select>
+      <select id="priorityFilter" onchange="filterQuestions()">
+        <option value="ALL">All Priorities</option>
+        <option value="HIGH">HIGH Priority</option>
+        <option value="MEDIUM">MEDIUM Priority</option>
+        <option value="LOW">LOW Priority</option>
+      </select>
+      <select id="categoryFilter" onchange="filterQuestions()">
+        <option value="ALL">All Categories</option>
+        <option value="Theory">Theory</option>
+        <option value="Difference Between">Difference Between</option>
+        <option value="Numerical / Practical">Numerical / Practical</option>
+        <option value="Diagram-Based">Diagram-Based</option>
+        <option value="Definition-Based">Definition-Based</option>
+      </select>
+      <select id="marksFilter" onchange="filterQuestions()">
+        <option value="ALL">All Marks</option>
+        <option value="3">3 Marks</option>
+        <option value="4">4 Marks</option>
+        <option value="7">7 Marks</option>
+      </select>
+      <button onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div id="questionsContainer">
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Definition-Based, Theory" data-marks="3" data-search="define: (1) project (2) project management. explain how a project differs from routine/non-project operations using its key characteristics. definition of project & characteristics unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 3 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Definition-Based, Theory &middot; Asked: W22 (Q1a), S22 (Q1a), S24 (Q2a), W24 (Q1a), S26 (Q1a) &middot; Total Appearances: 5 (Exact: 3, Conceptual: 5)
+        </div>
+        <h3 class="q-title">Define: (1) Project (2) Project Management. Explain how a project differs from routine/non-project operations using its key characteristics.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Imagine a car factory manufacturing 500 identical sedans every single day—that is routine operations. Now imagine the same company designing and launching a brand-new electric SUV from scratch by next December—that is a <strong>project</strong>. A project exists whenever an organization needs to create something unique within a strict deadline and budget.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>1. Definition of Project:</strong> According to the Project Management Institute (PMI) and Mantel &amp; Meredith, a project is a <em>temporary endeavor undertaken to create a unique product, service, or result</em>.<br><strong>2. Definition of Project Management:</strong> It is the application of knowledge, skills, tools, and techniques to project activities in order to meet or exceed stakeholder needs and expectations from a project.<br><strong>3. Key Characteristics distinguishing a Project from Non-Projects (Routine Operations):</strong><ul><li><strong>Temporary Nature (Defined Start &amp; End):</strong> Every project has a clear beginning and a definite completion date; routine operations run continuously.</li><li><strong>Uniqueness:</strong> Even if two buildings use similar blueprints, site conditions, soil, and teams make each project unique.</li><li><strong>Specific Objective / Deliverable:</strong> A project ends when its specific goal (e.g., a software app or a bridge) is delivered.</li><li><strong>Progressive Elaboration:</strong> Plans start broad and become more detailed as information improves.</li><li><strong>Multidisciplinary &amp; Interdependent Tasks:</strong> Requires people from engineering, finance, procurement, and marketing working together.</li><li><strong>Resource Constraints &amp; Uncertainty:</strong> Operates under fixed limits of time, money, and manpower, carrying higher risk than repetitive work.</li></ul></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Project:</strong> A project is a temporary, non-repetitive endeavor undertaken to create a unique product, service, or result within specified constraints of time, cost, and performance.<br>
+<strong>2. Project Management:</strong> Project management is the systematic planning, organizing, scheduling, directing, and controlling of organizational resources for a relatively short-term objective established to achieve specific goals.<br>
+<strong>3. Distinction between Project and Non-Project (Routine Work):</strong>
+<table>
+  <tr><th>Parameter</th><th>Project</th><th>Non-Project (Routine Operations)</th></tr>
+  <tr><td><strong>Duration</strong></td><td>Temporary; has a fixed start and finish date.</td><td>Ongoing and continuous without a fixed end.</td></tr>
+  <tr><td><strong>Output</strong></td><td>Unique product, service, or prototype.</td><td>Standardized, repetitive output.</td></tr>
+  <tr><td><strong>Resources</strong></td><td>Temporary cross-functional teams assembled for the project.</td><td>Permanent functional departments.</td></tr>
+  <tr><td><strong>Risk &amp; Uncertainty</strong></td><td>High uncertainty due to newness and unknowns.</td><td>Low uncertainty; procedures are well established.</td></tr>
+  <tr><td><strong>Examples</strong></td><td>Constructing a metro line, developing an ERP system.</td><td>Daily assembly line production, monthly payroll processing.</td></tr>
+</table></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Difference Between" data-marks="4 / 7" data-search="differentiate between project management and general management, highlighting their unique characteristics and objectives. project management vs. general management unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Difference Between &middot; Asked: W21 (Q1b), S22 (Q1a), W23 (Q2c), W24 (Q1c), S25 (Q1b), S26 (Q1b) &middot; Total Appearances: 6 (Exact: 5, Conceptual: 6)
+        </div>
+        <h3 class="q-title">Differentiate between Project Management and General Management, highlighting their unique characteristics and objectives.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div><strong>General Management</strong> is like running a hospital every day—ensuring doctors are on duty, medicines are stocked, and patients are treated smoothly year after year. <strong>Project Management</strong> is like building a new cardiac wing for that hospital—you gather architects, contractors, and biomedical engineers, finish the wing in 18 months within ₹20 Crores, hand over the keys, and disband the team.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>General management focuses on maintaining organizational stability, efficiency, and continuous profit through established hierarchies (line authority). Project management is change-oriented; a Project Manager often lacks direct formal authority over functional staff and must rely on negotiation, influence, and matrix coordination to meet a one-time deadline.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>Comparison between Project Management and General Management:</strong>
+<table>
+  <tr><th>Basis of Comparison</th><th>Project Management</th><th>General Management</th></tr>
+  <tr><td><strong>1. Primary Purpose</strong></td><td>To achieve a specific, one-time goal and bring about planned change.</td><td>To maintain ongoing operations, stability, and long-term organizational growth.</td></tr>
+  <tr><td><strong>2. Time Horizon</strong></td><td>Finite and temporary (defined start and termination date).</td><td>Continuous and perpetual (indefinite life).</td></tr>
+  <tr><td><strong>3. Organizational Structure</strong></td><td>Temporary cross-functional, pure project, or matrix teams.</td><td>Permanent hierarchical/functional departments (Finance, HR, Production).</td></tr>
+  <tr><td><strong>4. Authority of Manager</strong></td><td>Often limited formal authority; relies on negotiation and technical leadership.</td><td>Clear line authority over direct subordinates.</td></tr>
+  <tr><td><strong>5. Budgeting &amp; Cost</strong></td><td>Project-specific budget linked to milestones and deliverables.</td><td>Annual departmental operating budgets.</td></tr>
+  <tr><td><strong>6. Risk &amp; Uncertainty</strong></td><td>High uncertainty because tasks are performed for the first time.</td><td>Low to moderate risk due to standardized routines and historical data.</td></tr>
+  <tr><td><strong>7. Success Criteria</strong></td><td>Measured by the triple constraint: Scope/Performance, Time, and Cost.</td><td>Measured by annual ROI, market share, productivity, and efficiency.</td></tr>
+</table></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="3 / 4" data-search="what are the three primary goals of any project, and why are they significant? three goals of a project unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 3 / 4 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: W21 (Q1a), S23 (Q1a), W23 (Q2b), W24 (Q1b) &middot; Total Appearances: 4 (Exact: 4, Conceptual: 4)
+        </div>
+        <h3 class="q-title">What are the three primary goals of any project, and why are they significant?</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Whenever you undertake any project—even organizing a college tech-fest—you are constantly balancing three competing pressures: <strong>(1) Quality/Performance</strong> (how good the event is), <strong>(2) Time</strong> (finishing preparations before the fest date), and <strong>(3) Cost</strong> (staying within the sponsor budget). In project management, this is famously called the <strong>Triple Constraint</strong>.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>The three primary goals are <strong>Performance (Scope/Quality)</strong>, <strong>Time (Schedule)</strong>, and <strong>Cost (Budget)</strong>. They are interdependent: if you want to finish faster (reduce Time), you must either pay overtime (increase Cost) or cut features (reduce Performance). Understanding which goal has top priority helps the Project Manager make smart trade-off decisions during crises.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div>Every project is governed by three primary, interdependent goals known as the <strong>Triple Constraint (Iron Triangle)</strong>:<br>
+<div class="diagram-box">
+  <svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="170,22 65,140 275,140" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+    <circle cx="170" cy="22" r="6" fill="#1e3a8a"/>
+    <circle cx="65" cy="140" r="6" fill="#1e3a8a"/>
+    <circle cx="275" cy="140" r="6" fill="#1e3a8a"/>
+    <text x="170" y="13" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Performance / Scope (Quality)</text>
+    <text x="55" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Cost (Budget)</text>
+    <text x="285" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Time (Schedule)</text>
+    <text x="170" y="98" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Project Success</text>
+  </svg>
+  <div class="diagram-caption">Triple Constraint of Project Management: Performance, Time, and Cost.</div>
+</div>
+<strong>1. Performance (Scope &amp; Quality):</strong> Ensuring the deliverable meets all technical specifications, functional requirements, and client quality standards.<br>
+<strong>2. Time (Schedule):</strong> Completing all project activities and delivering the final outcome on or before the agreed deadline.<br>
+<strong>3. Cost (Budget):</strong> Executing the project within the approved financial allocation without budget overruns.<br>
+<strong>Significance:</strong> These three goals act as a trade-off framework. Changing any one constraint directly impacts the other two (e.g., accelerating the schedule usually increases labor cost), enabling the project manager to prioritize stakeholder expectations.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="3 / 4 / 7" data-search="explain the life cycle of a project. also brief about the two types of project life cycles ('s'-type and 'j'-type). project life cycle (phases & s-type vs j-type curves) unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: S22 (Q1b), S23 (Q1c), S24 (Q1b), S25 (Q1a), W22 (Q5a - S/J types) &middot; Total Appearances: 5 (Exact: 3, Conceptual: 5)
+        </div>
+        <h3 class="q-title">Explain the life cycle of a project. Also brief about the two types of project life cycles ('S'-type and 'J'-type).</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Just like a human being goes through birth, childhood, adulthood, and old age, a project goes through predictable stages from the moment an idea is born until it is handed over and closed. How fast effort and money are spent across these stages determines whether the project follows a smooth <strong>S-curve</strong> or a late-peaking <strong>J-curve</strong>.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Part A — Four Phases of Project Life Cycle:</strong><ol><li><strong>Conception / Initiation Phase:</strong> Idea generation, feasibility study, project selection, and charter approval. Effort is low.</li><li><strong>Planning &amp; Organizing Phase:</strong> Defining WBS, schedules, budgets, resource plans, and risk mitigation. Effort rises steadily.</li><li><strong>Execution / Implementation Phase:</strong> Actual engineering, coding, procurement, and construction happen here. Maximum resources and funds (70–80%) are consumed.</li><li><strong>Termination / Closure Phase:</strong> Testing, client handover, documentation, releasing resources, and post-project audit. Effort drops rapidly.</li></ol><strong>Part B — Two Types of Life Cycle Curves:</strong><ul><li><strong>S-Type Life Cycle (Slow-Rapid-Slow):</strong> Effort builds slowly during planning, accelerates rapidly during execution, and tapers off smoothly during closure (typical in construction, IT, and manufacturing projects).</li><li><strong>J-Type Life Cycle (Exponential / Late-Peaking):</strong> Effort stays very low for a long period (research/experimentation) and then shoots up dramatically right before completion (typical in R&amp;D, chemical synthesis, or pharmaceutical projects).</li></ul></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Project Life Cycle Phases:</strong><br>
+A project life cycle defines the sequence of phases from initiation to closure:
+<div class="diagram-box">
+  <svg width="560" height="175" viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg">
+    <line x1="50" y1="145" x2="520" y2="145" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="50" y1="20" x2="50" y2="145" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Phase dividers -->
+    <line x1="150" y1="25" x2="150" y2="145" stroke="#cbd5e1" stroke-dasharray="4"/>
+    <line x1="270" y1="25" x2="270" y2="145" stroke="#cbd5e1" stroke-dasharray="4"/>
+    <line x1="420" y1="25" x2="420" y2="145" stroke="#cbd5e1" stroke-dasharray="4"/>
+    <!-- S-curve -->
+    <path d="M 50 140 C 140 138, 220 110, 320 55 C 380 28, 440 25, 500 25" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+    <!-- J-curve -->
+    <path d="M 50 142 C 200 141, 330 135, 410 95 C 450 65, 480 35, 500 25" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="100" y="160" text-anchor="middle" font-size="10" fill="#1e293b">1. Initiation</text>
+    <text x="210" y="160" text-anchor="middle" font-size="10" fill="#1e293b">2. Planning</text>
+    <text x="345" y="160" text-anchor="middle" font-size="10" fill="#1e293b">3. Execution</text>
+    <text x="465" y="160" text-anchor="middle" font-size="10" fill="#1e293b">4. Closure</text>
+    <text x="25" y="85" text-anchor="middle" font-size="10" transform="rotate(-90 25,85)" fill="#334155">Cumulative Effort / Cost</text>
+    <text x="260" y="65" font-size="11" font-weight="bold" fill="#1e3a8a">S-Type Curve</text>
+    <text x="360" y="125" font-size="11" font-weight="bold" fill="#0f766e">J-Type Curve</text>
+  </svg>
+  <div class="diagram-caption">Project Life Cycle Phases showing S-Type vs. J-Type cumulative effort curves.</div>
+</div>
+<ul>
+  <li><strong>Phase 1 — Initiation / Conception:</strong> Identifying project need, conducting feasibility analysis, and obtaining formal approval.</li>
+  <li><strong>Phase 2 — Planning &amp; Organizing:</strong> Defining scope (WBS), schedules, budgets, resource allocation, and risk plans.</li>
+  <li><strong>Phase 3 — Execution / Implementation:</strong> Carrying out core technical work, monitoring progress, and controlling cost/schedule.</li>
+  <li><strong>Phase 4 — Termination / Closure:</strong> Final testing, customer handover, resource release, and post-project audit.</li>
+</ul>
+<strong>2. Two Types of Project Life Cycles:</strong>
+<ul>
+  <li><strong>S-Type Life Cycle:</strong> Characterized by slow initial progress during planning, rapid acceleration during execution, and gradual leveling off near completion (common in engineering and construction).</li>
+  <li><strong>J-Type Life Cycle:</strong> Effort remains low during prolonged early research/development and rises exponentially near the end when breakthroughs occur (common in R&amp;D and pharmaceutical projects).</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="7" data-search="explain the steps involved in the 'project portfolio process'. project portfolio process (steps) unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: W21 (Q1c), S22 (Q1c), W22 (Q2c), S24 (Q2c), S25 (Q1c) &middot; Total Appearances: 5 (Exact: 5, Conceptual: 5)
+        </div>
+        <h3 class="q-title">Explain the steps involved in the 'Project Portfolio Process'.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Companies always have more project ideas than money or engineers. If they pick projects randomly, they waste money on pet projects that don't help the business grow. The <strong>Project Portfolio Process</strong> (developed by Archer &amp; Ghasemzadeh / Mantel &amp; Meredith) is an 8-step funnel that aligns project selection strictly with the company's strategic goals and resource limits.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>The 8 steps systematically filter ideas from strategic vision down to active execution and review: (1) Establish a Project Council, (2) Identify project categories and criteria, (3) Collect project data, (4) Assess resource availability, (5) Reduce the project and criteria set, (6) Prioritize projects within categories, (7) Select the projects to be funded and held in reserve, and (8) Implement the process and communicate results.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div>The <strong>Project Portfolio Process</strong> is a systematic methodology used by organizations to select, prioritize, and manage a collection of projects aligned with strategic business goals and available resources.<br>
+<strong>Eight Steps of the Project Portfolio Process:</strong>
+<ol>
+  <li><strong>Step 1 — Establish a Project Council:</strong> Form a senior leadership committee (CEO, functional heads, PMO director) responsible for setting strategic priorities and governing project selection.</li>
+  <li><strong>Step 2 — Identify Project Categories and Criteria:</strong> Group candidate projects into strategic categories (e.g., <em>Derivative, Platform, Breakthrough, R&amp;D</em>) and define weighted evaluation criteria (ROI, strategic fit, risk, market share).</li>
+  <li><strong>Step 3 — Collect Project Data:</strong> Gather standardized data for every proposed project—estimated cost, duration, resource needs, expected benefits, and risk scores.</li>
+  <li><strong>Step 4 — Assess Resource Availability:</strong> Determine internal and external availability of critical resources (capital, skilled engineers, equipment) across planning periods.</li>
+  <li><strong>Step 5 — Reduce the Project and Criteria Set:</strong> Screen out proposals that fail mandatory "must-meet" criteria (e.g., regulatory compliance, minimum ROI threshold) to narrow down the list.</li>
+  <li><strong>Step 6 — Prioritize the Projects within Categories:</strong> Score and rank surviving projects within each strategic category using weighted scoring models or financial metrics.</li>
+  <li><strong>Step 7 — Select the Projects to be Funded and Held in Reserve:</strong> Allocate available budget and resources to top-ranked projects across categories to achieve a balanced risk-return portfolio; place borderline projects in a reserve pool.</li>
+  <li><strong>Step 8 — Implement the Process:</strong> Communicate selection decisions across the organization, fund approved projects, and periodically re-evaluate the portfolio as business conditions change.</li>
+</ol></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="HIGH" data-category="Theory, Numerical / Practical" data-marks="4 / 7" data-search="enlist the non-numeric methods used in project selection and explain any one method in details. also solve a weighted scoring model selection problem. project selection models (numeric vs. non-numeric & weighted scoring numerical) unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Numerical / Practical &middot; Asked: W22 (Q2c OR), S24 (Q2c OR), S26 (Q2b) &middot; Total Appearances: 3 (Exact: 1, Conceptual: 3)
+        </div>
+        <h3 class="q-title">Enlist the Non-numeric methods used in project selection and explain any one method in details. Also solve a Weighted Scoring Model selection problem.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>How does a company decide whether to build Factory A or Factory B? Sometimes decisions are based on qualitative judgment or urgency (<strong>Non-numeric models</strong>), and sometimes on numbers like ROI or weighted scores (<strong>Numeric models</strong>).</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Non-Numeric Models:</strong><ol><li><strong>The Sacred Cow:</strong> Suggested by a senior executive; maintained until successfully concluded or personally terminated by the executive.</li><li><strong>The Operating Necessity:</strong> Required to keep the system running (e.g., repairing a flooded plant wall); approved immediately without formal ROI analysis.</li><li><strong>The Competitive Necessity:</strong> Undertaken to maintain market position against competitors (e.g., upgrading to 5G).</li><li><strong>The Product Line Extension:</strong> Evaluated on how well it fits an existing product line.</li><li><strong>Comparative Benefit Model (Q-Sort):</strong> Senior managers sort projects into 'Good', 'Fair', and 'Poor' piles based on overall perceived benefit.</li></ol><strong>Numeric Models:</strong> Payback Period, NPV (Net Present Value), IRR, Unweighted 0–1 Factor Model, and Weighted Factor Scoring Model ($S_i = \sum w_j x_{ij}$).</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Non-Numeric Project Selection Methods:</strong>
+<ul>
+  <li><strong>The Sacred Cow:</strong> A project proposed by a powerful senior official or CEO. It receives continuous support until completed or formally cancelled by the sponsor.</li>
+  <li><strong>The Operating Necessity:</strong> A project essential to keep ongoing operations functional (e.g., installing pollution control equipment mandated by law).</li>
+  <li><strong>The Competitive Necessity:</strong> Undertaken to match a competitor's move and protect market share.</li>
+  <li><strong>Product Line Extension:</strong> Selected based on strategic fit with existing products rather than standalone financial return.</li>
+  <li><strong>Comparative Benefit Model (Q-Sort):</strong> Projects are ranked qualitatively into high, medium, and low priority groups by management consensus.</li>
+</ul>
+<strong>2. Worked Numerical — Weighted Scoring Model (GTU Winter 2022 Q2c OR):</strong><br>
+Formula: $\text{Total Score } (S) = \sum (\text{Weight } w_j \times \text{Score } x_{ij})$
+<table>
+  <tr><th>Criterion</th><th>Weight ($w$)</th><th>Loc A Score</th><th>Loc A Weighted</th><th>Loc B Score</th><th>Loc B Weighted</th><th>Loc C Score</th><th>Loc C Weighted</th></tr>
+  <tr><td>Labor costs</td><td>20</td><td>1</td><td>20</td><td>2</td><td>40</td><td>3</td><td>60</td></tr>
+  <tr><td>Labor productivity</td><td>20</td><td>2</td><td>40</td><td>3</td><td>60</td><td>1</td><td>20</td></tr>
+  <tr><td>Labor supply</td><td>10</td><td>2</td><td>20</td><td>1</td><td>10</td><td>3</td><td>30</td></tr>
+  <tr><td>Union relations</td><td>10</td><td>3</td><td>30</td><td>3</td><td>30</td><td>2</td><td>20</td></tr>
+  <tr><td>Material supply</td><td>10</td><td>2</td><td>20</td><td>1</td><td>10</td><td>1</td><td>10</td></tr>
+  <tr><td>Transport costs</td><td>25</td><td>1</td><td>25</td><td>2</td><td>50</td><td>3</td><td>75</td></tr>
+  <tr><td>Infrastructure</td><td>5</td><td>2</td><td>10</td><td>2</td><td>10</td><td>2</td><td>10</td></tr>
+  <tr><td><strong>Total Score</strong></td><td><strong>100</strong></td><td>—</td><td><strong>165</strong></td><td>—</td><td><strong>210</strong></td><td>—</td><td><strong>225</strong></td></tr>
+</table>
+<strong>Decision:</strong> <strong>Location C</strong> has the highest weighted score (<strong>225</strong>) and should be selected.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 1" data-priority="MEDIUM" data-category="Theory" data-marks="3 / 4 / 7" data-search="explain the different stages of project formulation in detail and state its advantages. project formulation (stages & advantages) unit 1">
+        <div class="q-meta">
+          <strong>Unit 1</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-med">MEDIUM Priority</span> &middot; Theory &middot; Asked: S23 (Q1b), W23 (Q2a), S26 (Q1c) &middot; Total Appearances: 3 (Exact: 1, Conceptual: 3)
+        </div>
+        <h3 class="q-title">Explain the different stages of project formulation in detail and state its advantages.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Before spending crores of rupees on a project, you must convert a vague business idea into a concrete, bankable, and technically proven blueprint. That structured transformation process is called <strong>Project Formulation</strong>.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>Project formulation bridges the gap between project identification and project appraisal. It examines the idea across seven sequential stages—from basic feasibility down to preparing the Detailed Project Report (DPR) for funding and execution.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>Project Formulation</strong> is the systematic process of presenting a project idea in a structured, feasible, and bankable form for appraisal and implementation.<br>
+<strong>Seven Stages of Project Formulation:</strong>
+<ol>
+  <li><strong>Feasibility Analysis:</strong> Preliminary screening to verify whether the project idea is viable and worth detailed investigation.</li>
+  <li><strong>Techno-Economic Analysis:</strong> Estimating market demand, selecting optimal plant capacity, and evaluating alternative technologies.</li>
+  <li><strong>Project Design and Network Analysis:</strong> Defining the sequence of activities, work schedules, and PERT/CPM networks to estimate project duration.</li>
+  <li><strong>Input Analysis:</strong> Assessing availability and recurring cost of raw materials, power, water, labor, and logistics.</li>
+  <li><strong>Financial Analysis:</strong> Estimating capital cost, working capital, cash flows, Break-Even Point (BEP), NPV, and IRR.</li>
+  <li><strong>Social Cost-Benefit Analysis (SCBA):</strong> Evaluating broader societal impacts such as employment generation, environmental sustainability, and regional development.</li>
+  <li><strong>Pre-Investment Appraisal &amp; DPR Preparation:</strong> Consolidating all findings into a Detailed Project Report (DPR) for management and financial institutions.</li>
+</ol>
+<strong>Advantages:</strong> Prevents investment in unviable projects, secures institutional funding easily, minimizes execution delays, and ensures optimal resource allocation.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="HIGH" data-category="Theory" data-marks="3 / 7" data-search="what are the primary roles and responsibilities of a project manager? explain the pm's responsibilities toward the parent organization, the project/client, and the project team. roles and responsibilities of a project manager unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 3 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory &middot; Asked: W21 (Q2c), S22 (Q2a), S23 (Q2c OR), W23 (Q3c OR), S24 (Q1c), W24 (Q2c), S26 (Q2a) &middot; Total Appearances: 7 (Exact: 4, Conceptual: 7)
+        </div>
+        <h3 class="q-title">What are the primary roles and responsibilities of a project manager? Explain the PM's responsibilities toward the parent organization, the project/client, and the project team.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>A Project Manager (PM) is the <strong>mini-CEO</strong> of the project. Unlike a functional head who manages one department (like Accounting), the PM integrates engineering, finance, vendors, clients, and team morale so the project crosses the finish line on time and within budget.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>In Mantel &amp; Meredith's textbook framework, a PM's responsibilities are grouped into three clear pillars: (1) Responsibilities to the <strong>Parent Organization</strong>, (2) Responsibilities to the <strong>Project &amp; Client</strong>, and (3) Responsibilities to the <strong>Project Team</strong>. Additionally, the PM plays key roles as Integrator, Communicator, Decision-Maker, Negotiator, and Conflict Resolver.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Primary Roles of a Project Manager:</strong>
+<ul>
+  <li><strong>Integrator:</strong> Coordinates diverse functional specialists into a unified team.</li>
+  <li><strong>Communicator:</strong> Acts as the central information hub between top management, clients, vendors, and team members.</li>
+  <li><strong>Decision-Maker &amp; Problem Solver:</strong> Resolves technical bottlenecks, schedule delays, and resource trade-offs.</li>
+  <li><strong>Negotiator &amp; Conflict Resolver:</strong> Secures scarce resources from functional managers and resolves interpersonal or scope conflicts.</li>
+</ul>
+<strong>2. Responsibilities of the Project Manager (Three-Fold Classification):</strong>
+<ul>
+  <li><strong>A. Responsibilities to the Parent Organization:</strong>
+    <ul>
+      <li>Proper conservation and efficient utilization of company funds and physical resources.</li>
+      <li>Timely and accurate reporting of project progress, variances, and risks to senior management.</li>
+      <li>Preventing technical or financial surprises that could harm the organization.</li>
+    </ul>
+  </li>
+  <li><strong>B. Responsibilities to the Project and Client:</strong>
+    <ul>
+      <li>Ensuring project deliverables meet specified quality, performance, timeline, and budget targets.</li>
+      <li>Maintaining client satisfaction through transparent communication and formal change management.</li>
+    </ul>
+  </li>
+  <li><strong>C. Responsibilities to Members of the Project Team:</strong>
+    <ul>
+      <li>Providing clear role definitions, fair workload distribution, and a supportive work environment.</li>
+      <li>Assisting team members with career transition and reassignment once the project nears termination.</li>
+    </ul>
+  </li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="HIGH" data-category="Theory" data-marks="3 / 7" data-search="enlist the different criteria for selection of a project manager and explain any three criteria in detail. criteria for selection of a project manager unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 3 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory &middot; Asked: W21 (Q2a), S25 (Q2a), S26 (Q2c) &middot; Total Appearances: 3 (Exact: 3, Conceptual: 3)
+        </div>
+        <h3 class="q-title">Enlist the different criteria for selection of a project manager and explain any three criteria in detail.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Choosing the best coder or best structural engineer to be the Project Manager often fails because managing a project requires persuasion, budgeting, and leadership rather than just technical skill. Organizations evaluate candidates across four broad dimensions.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>The four core selection criteria defined in project management literature are: (1) <strong>Credibility</strong> (Technical &amp; Administrative), (2) <strong>Sensitivity</strong> (Political &amp; Interpersonal), (3) <strong>Leadership, Ethics &amp; Management Style</strong>, and (4) <strong>Ability to Handle Stress</strong>.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>Criteria for Selecting a Project Manager:</strong>
+<ol>
+  <li><strong>Credibility (Technical and Administrative):</strong>
+    <ul>
+      <li><em>Technical Credibility:</em> The PM does not need to be the top technical specialist, but must possess enough technical knowledge to understand team challenges, ask the right questions, and earn the respect of engineers and clients.</li>
+      <li><em>Administrative Credibility:</em> Proven track record of keeping projects on schedule, managing budgets, and handling administrative procedures smoothly.</li>
+    </ul>
+  </li>
+  <li><strong>Sensitivity (Political and Interpersonal):</strong>
+    <ul>
+      <li>Ability to sense organizational politics, build alliances with functional department heads, detect hidden team conflicts early, and motivate individuals with diverse personalities.</li>
+    </ul>
+  </li>
+  <li><strong>Leadership, Ethics, and Management Style:</strong>
+    <ul>
+      <li>Strong integrity and ethical standards, ability to inspire a shared vision, adaptability in leadership style (participative during planning, decisive during crises), and commitment to high quality.</li>
+    </ul>
+  </li>
+  <li><strong>Ability to Handle Stress:</strong>
+    <ul>
+      <li>Projects inevitably face tight deadlines, budget cuts, and client changes; the PM must remain calm, objective, and resilient under intense pressure.</li>
+    </ul>
+  </li>
+</ol></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="HIGH" data-category="Theory, Diagram-Based, Difference Between" data-marks="4 / 7" data-search="explain functional, pure project (project-based), and matrix organizational structures in detail along with their advantages and disadvantages. project organizational structures (functional, pure project, matrix) unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based, Difference Between &middot; Asked: W22 (Q1c), S23 (Q2b), S25 (Q2c OR), S26 (Q2c OR) &middot; Total Appearances: 4 (Exact: 2, Conceptual: 4)
+        </div>
+        <h3 class="q-title">Explain Functional, Pure Project (Project-based), and Matrix organizational structures in detail along with their advantages and disadvantages.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Where does a project live inside a company? There are three classic setups:<ul><li><strong>Functional Structure:</strong> The project is divided among existing departments (Engineering does design, Manufacturing builds it). No single full-time PM owns the team.</li><li><strong>Pure Project (Dedicated) Structure:</strong> The PM gets a dedicated, full-time team separated from the rest of the company—like a startup inside a corporation.</li><li><strong>Matrix Structure:</strong> A hybrid where staff stay in their home departments (reporting to a Functional Manager) while also reporting to a Project Manager for project tasks (two bosses).</li></ul></div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>Each structure balances technical depth against project focus. Functional excels at technical specialization but suffers from slow cross-departmental coordination. Pure Project gives fast decisions and unity of command but causes resource duplication and 'projectitis' (anxiety about what happens when the project ends). Matrix balances resource sharing and project focus (Weak, Balanced, Strong Matrix) but violates unity of command, creating two-boss conflicts.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Functional Project Organization:</strong><br>
+The project is housed within existing functional divisions (e.g., Engineering, Production, Finance). Coordination happens through normal management channels.<br>
+<ul>
+  <li><strong>Advantages:</strong> Maximum flexibility in using specialized staff; deep technical expertise; clear career path for employees.</li>
+  <li><strong>Disadvantages:</strong> Client needs often become secondary to departmental work; slow decision-making across departments; lack of a single point of responsibility.</li>
+</ul>
+<strong>2. Pure Project (Dedicated) Organization:</strong><br>
+A self-contained project team is separated from the parent organization with its own full-time staff and resources reporting solely to the Project Manager.<br>
+<ul>
+  <li><strong>Advantages:</strong> Full line authority for the PM; rapid communication and decision-making; strong team identity and client focus.</li>
+  <li><strong>Disadvantages:</strong> Duplication of expensive equipment and specialists across projects; high cost; job insecurity ("projectitis") for team members near project completion.</li>
+</ul>
+<strong>3. Matrix Organization:</strong><br>
+A hybrid structure combining functional and pure project organizations where personnel report simultaneously to a Functional Manager (for technical standards/career) and a Project Manager (for project deliverables).<br>
+<div class="diagram-box">
+  <svg width="520" height="175" viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg">
+    <rect x="200" y="10" width="120" height="28" rx="4" fill="#1e3a8a"/>
+    <text x="260" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">General Manager</text>
+    <!-- Functional Heads -->
+    <rect x="160" y="55" width="95" height="25" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="207" y="71" text-anchor="middle" font-size="10" font-weight="bold">Engg. Head</text>
+    <rect x="275" y="55" width="95" height="25" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="322" y="71" text-anchor="middle" font-size="10" font-weight="bold">Finance Head</text>
+    <rect x="390" y="55" width="95" height="25" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="437" y="71" text-anchor="middle" font-size="10" font-weight="bold">Mfg. Head</text>
+    <!-- Project Managers -->
+    <rect x="20" y="100" width="105" height="26" rx="4" fill="#0f766e"/>
+    <text x="72" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Project Mgr A</text>
+    <rect x="20" y="140" width="105" height="26" rx="4" fill="#0f766e"/>
+    <text x="72" y="157" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Project Mgr B</text>
+    <!-- Grid lines -->
+    <line x1="207" y1="80" x2="207" y2="165" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="322" y1="80" x2="322" y2="165" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="437" y1="80" x2="437" y2="165" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="125" y1="113" x2="460" y2="113" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4"/>
+    <line x1="125" y1="153" x2="460" y2="153" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4"/>
+    <circle cx="207" cy="113" r="4" fill="#1e3a8a"/>
+    <circle cx="322" cy="113" r="4" fill="#1e3a8a"/>
+    <circle cx="437" cy="113" r="4" fill="#1e3a8a"/>
+    <circle cx="207" cy="153" r="4" fill="#1e3a8a"/>
+    <circle cx="322" cy="153" r="4" fill="#1e3a8a"/>
+  </svg>
+  <div class="diagram-caption">Matrix Organizational Structure showing dual reporting lines (Functional + Project).</div>
+</div>
+<ul>
+  <li><strong>Advantages:</strong> Efficient sharing of scarce specialists across multiple projects; strong project focus alongside technical support; smooth post-project transition.</li>
+  <li><strong>Disadvantages:</strong> Dual authority ("two bosses") causes power struggles and conflicting priorities for team members.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="HIGH" data-category="Theory, Diagram-Based, Difference Between" data-marks="3 / 4 / 7" data-search="explain work breakdown structure (wbs), its characteristics, forms (gozinto tree & indented outline), steps to create wbs, and how it differs from a project plan. work breakdown structure (wbs): concept, characteristics, forms, steps & gozinto tree unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based, Difference Between &middot; Asked: W21 (Q2c OR), S22 (Q2c), W22 (Q3c OR), S23 (Q3b OR), W23 (Q3b OR), S24 (Q3a, Q3a OR, Q3c OR), W24 (Q2c OR), S25 (Q2c), S26 (Q3b, Q3c, Q3a OR) &middot; Total Appearances: 11 (Exact: 3, Conceptual: 11)
+        </div>
+        <h3 class="q-title">Explain Work Breakdown Structure (WBS), its characteristics, forms (Gozinto tree & Indented outline), steps to create WBS, and how it differs from a Project Plan.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>How do you eat an elephant? One bite at a time! A <strong>Work Breakdown Structure (WBS)</strong> takes a massive, overwhelming project (like 'Building a House' or 'Passing 5 Engineering Subjects') and breaks it down hierarchically into smaller, manageable deliverables until you reach bite-sized <strong>Work Packages</strong> that can be accurately estimated, scheduled, and assigned to one person.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Key Rules &amp; Characteristics:</strong><ul><li><strong>100% Rule:</strong> The sum of child tasks at any level must equal 100% of the parent deliverable—no extra work, no missing work.</li><li><strong>Deliverable-Oriented:</strong> Focuses on <em>what</em> is produced (nouns/deliverables), not just sequential verbs.</li><li><strong>Forms of WBS:</strong> (1) <em>Hierarchical Tree / Gozinto Chart</em> (visual org-chart style) and (2) <em>Indented Outline / Tabular Form</em> (used in MS Project).</li><li><strong>Difference from Project Plan:</strong> WBS defines <em>WHAT</em> work needs to be done; the Project Plan adds <em>WHEN</em> (schedule), <em>WHO</em> (resources), and <em>HOW MUCH</em> (budget).</li></ul></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Definition of Work Breakdown Structure (WBS):</strong><br>
+A WBS is a hierarchical, deliverable-oriented decomposition of the total scope of work to be carried out by the project team to accomplish the project objectives. The lowest level of WBS is called a <strong>Work Package</strong>.<br>
+<strong>2. Characteristics of a Good WBS:</strong>
+<ul>
+  <li><strong>100% Rule:</strong> Every lower level completely accounts for 100% of the work defined by its parent level.</li>
+  <li><strong>Mutually Exclusive Elements:</strong> No overlap in scope between different branches to prevent duplicate effort.</li>
+  <li><strong>Assignable &amp; Measurable:</strong> Each work package has a single owner, measurable output, and verifiable completion criteria.</li>
+  <li><strong>Cost &amp; Time Estimable:</strong> Small enough to estimate duration and cost reliably.</li>
+</ul>
+<strong>3. Forms of WBS &amp; Gozinto Tree Example (GTU S24 Q3c OR — Semester Exam Preparation):</strong>
+<div class="diagram-box">
+  <svg width="580" height="185" viewBox="0 0 580 185" xmlns="http://www.w3.org/2000/svg">
+    <rect x="175" y="8" width="230" height="28" rx="4" fill="#1e3a8a"/>
+    <text x="290" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Level 0: Semester Exam Prep (5 Subjects)</text>
+    <line x1="290" y1="36" x2="290" y2="52" stroke="#64748b"/>
+    <line x1="95" y1="52" x2="485" y2="52" stroke="#64748b"/>
+    <line x1="95" y1="52" x2="95" y2="66" stroke="#64748b"/>
+    <line x1="290" y1="52" x2="290" y2="66" stroke="#64748b"/>
+    <line x1="485" y1="52" x2="485" y2="66" stroke="#64748b"/>
+    <rect x="25" y="66" width="140" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a"/>
+    <text x="95" y="83" text-anchor="middle" font-size="10" font-weight="bold">1.0 Project Mgmt</text>
+    <rect x="220" y="66" width="140" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a"/>
+    <text x="290" y="83" text-anchor="middle" font-size="10" font-weight="bold">2.0 Core Subjects (2–4)</text>
+    <rect x="415" y="66" width="140" height="26" rx="4" fill="#eff6ff" stroke="#1e3a8a"/>
+    <text x="485" y="83" text-anchor="middle" font-size="10" font-weight="bold">3.0 Elective Subject 5</text>
+    <!-- Level 2 -->
+    <line x1="95" y1="92" x2="95" y2="112" stroke="#64748b"/>
+    <line x1="45" y1="112" x2="145" y2="112" stroke="#64748b"/>
+    <line x1="45" y1="112" x2="45" y2="124" stroke="#64748b"/>
+    <line x1="145" y1="112" x2="145" y2="124" stroke="#64748b"/>
+    <rect x="5" y="124" width="82" height="36" rx="3" fill="#f0fdfa" stroke="#0f766e"/>
+    <text x="46" y="140" text-anchor="middle" font-size="9">1.1 Syllabus &amp;</text>
+    <text x="46" y="152" text-anchor="middle" font-size="9">Notes (Units 1–5)</text>
+    <rect x="98" y="124" width="92" height="36" rx="3" fill="#f0fdfa" stroke="#0f766e"/>
+    <text x="144" y="140" text-anchor="middle" font-size="9">1.2 PYQ Solving &amp;</text>
+    <text x="144" y="152" text-anchor="middle" font-size="9">Mock Tests</text>
+    <line x1="290" y1="92" x2="290" y2="124" stroke="#64748b"/>
+    <rect x="225" y="124" width="130" height="36" rx="3" fill="#f0fdfa" stroke="#0f766e"/>
+    <text x="290" y="140" text-anchor="middle" font-size="9">2.1 Concept Study +</text>
+    <text x="290" y="152" text-anchor="middle" font-size="9">2.2 Lab/Numericals</text>
+    <line x1="485" y1="92" x2="485" y2="124" stroke="#64748b"/>
+    <rect x="420" y="124" width="130" height="36" rx="3" fill="#f0fdfa" stroke="#0f766e"/>
+    <text x="485" y="140" text-anchor="middle" font-size="9">3.1 Revision Notes +</text>
+    <text x="485" y="152" text-anchor="middle" font-size="9">3.2 Past Papers</text>
+  </svg>
+  <div class="diagram-caption">3-Level Gozinto Tree (Hierarchical WBS) for Engineering Semester Exam Preparation.</div>
+</div>
+<ul>
+  <li><strong>Form 1 — Gozinto Tree (Hierarchical Chart):</strong> Graphical top-down tree diagram (shown above).</li>
+  <li><strong>Form 2 — Indented Outline / Tabular Form (MS Project Output):</strong> Numbered hierarchical list (e.g., 1.0 &rarr; 1.1 &rarr; 1.1.1) showing task ID, duration, start/finish dates, and predecessors.</li>
+</ul>
+<strong>4. Steps to Create a WBS:</strong> (1) Define project scope and major deliverables, (2) Identify Level-1 major phases/subsystems, (3) Decompose each branch into sub-deliverables, (4) Continue down to manageable Work Packages, (5) Assign unique WBS codes and verify the 100% rule.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="MEDIUM" data-category="Theory, Diagram-Based" data-marks="4 / 7" data-search="explain the purpose of the raci matrix in detail with an example. raci matrix (responsibility assignment matrix) unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 4 / 7 Marks &middot; <span class="badge badge-med">MEDIUM Priority</span> &middot; Theory, Diagram-Based &middot; Asked: S23 (Q3c OR), S24 (Q3b) &middot; Total Appearances: 2 (Exact: 1, Conceptual: 2)
+        </div>
+        <h3 class="q-title">Explain the purpose of the RACI matrix in detail with an example.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Once the WBS lists every task, confusion often arises: <em>'Who actually does this task, who approves it, and who just needs an email update?'</em> The <strong>RACI Matrix</strong> links the WBS tasks (rows) with team roles (columns) so nobody drops the ball or duplicates work.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>RACI</strong> stands for four clarity roles: <strong>R = Responsible</strong> (does the work), <strong>A = Accountable</strong> (has final approval/veto authority; strictly ONE 'A' per task), <strong>C = Consulted</strong> (provides two-way expert input before completion), and <strong>I = Informed</strong> (kept updated via one-way communication).</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>Purpose of the RACI Matrix:</strong><br>
+A RACI Matrix (Responsibility Assignment Matrix) maps project tasks from the WBS against project team roles to eliminate role ambiguity, prevent duplicated effort, and establish clear accountability.<br>
+<strong>Meaning of RACI Letters:</strong>
+<ul>
+  <li><strong>R — Responsible:</strong> The person(s) who actually execute the task.</li>
+  <li><strong>A — Accountable:</strong> The single person ultimately answerable for task completion and sign-off (only one 'A' per task).</li>
+  <li><strong>C — Consulted:</strong> Subject-matter experts providing two-way input before the work is finalized.</li>
+  <li><strong>I — Informed:</strong> Stakeholders kept updated on progress and decisions (one-way communication).</li>
+</ul>
+<strong>Sample RACI Matrix (Software Module Development):</strong>
+<table>
+  <tr><th>WBS Task / Deliverable</th><th>Project Manager</th><th>Tech Lead</th><th>Developer</th><th>Client</th></tr>
+  <tr><td>1.1 Gather Requirements</td><td>A</td><td>C</td><td>I</td><td>R / C</td></tr>
+  <tr><td>1.2 System Architecture</td><td>I</td><td>A / R</td><td>C</td><td>I</td></tr>
+  <tr><td>1.3 Coding &amp; Unit Testing</td><td>I</td><td>A</td><td>R</td><td>—</td></tr>
+  <tr><td>1.4 Final User Acceptance</td><td>A</td><td>C</td><td>I</td><td>R</td></tr>
+</table></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 2" data-priority="HIGH" data-category="Theory" data-marks="3 / 4 / 7" data-search="explain the project planning process ('nuts and bolts') and categorize the contents of a project plan. project planning process ('nuts and bolts') & contents of a project plan unit 2">
+        <div class="q-meta">
+          <strong>Unit 2</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory &middot; Asked: W21 (Q2b), S22 (Q2c OR), W22 (Q3a, Q3c), W23 (Q3a OR), W24 (Q2a, Q2b), S25 (Q2b) &middot; Total Appearances: 6 (Exact: 2, Conceptual: 6)
+        </div>
+        <h3 class="q-title">Explain the project planning process ('Nuts and Bolts') and categorize the contents of a project plan.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Mantel &amp; Meredith call project planning the <strong>'Nuts and Bolts'</strong> of project management because without a master plan, a project is just wishful thinking. Planning turns project objectives into concrete schedules, budgets, resource assignments, and risk buffers.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Planning Process ('Nuts and Bolts' — 9 Steps):</strong> (1) Preliminary coordination &amp; initial project plan, (2) Detailed WBS preparation, (3) Sequencing tasks and building PERT/CPM networks, (4) Estimating time and resource requirements, (5) Developing the master schedule, (6) Preparing the project budget, (7) Identifying risks and mitigation plans, (8) Defining monitoring/control procedures, and (9) Obtaining formal plan sign-off.<br><strong>Contents of a Project Plan:</strong> Overview, Objectives, General Approach, Contractual Aspects, Schedules, Resources/Budget, Personnel, Risk Management Plans, and Evaluation Methods.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. The Project Planning Process ("Nuts and Bolts"):</strong>
+<ol>
+  <li><strong>Initial Coordination:</strong> Conduct kick-off meetings to align client expectations, project charter, and scope boundaries.</li>
+  <li><strong>Develop Work Breakdown Structure (WBS):</strong> Decompose deliverables into manageable work packages.</li>
+  <li><strong>Determine Task Dependencies &amp; Network:</strong> Identify predecessor-successor logic and construct AOA/AON networks.</li>
+  <li><strong>Estimate Duration &amp; Resources:</strong> Calculate time, manpower, equipment, and material needs for each work package.</li>
+  <li><strong>Build Master Schedule:</strong> Apply CPM/PERT and resource leveling to establish baseline start and finish dates.</li>
+  <li><strong>Prepare Project Budget:</strong> Aggregate direct and indirect costs into a time-phased baseline budget.</li>
+  <li><strong>Risk &amp; Contingency Planning:</strong> Identify potential risks and establish management reserves and response plans.</li>
+  <li><strong>Approval &amp; Baseline Sign-off:</strong> Obtain formal stakeholder approval to lock the baseline plan.</li>
+</ol>
+<strong>2. Key Contents of a Comprehensive Project Plan:</strong>
+<ul>
+  <li><strong>Overview &amp; Objectives:</strong> Executive summary, scope statement, and measurable success criteria.</li>
+  <li><strong>General Approach:</strong> Technical and managerial strategy for execution.</li>
+  <li><strong>Contractual Aspects:</strong> Deliverables, reporting requirements, and client liaison procedures.</li>
+  <li><strong>Schedules &amp; Resources:</strong> WBS, Gantt/network charts, time-phased budget, and capital equipment needs.</li>
+  <li><strong>Personnel &amp; Risk Plans:</strong> RACI matrix, skill requirements, risk register, and evaluation/audit procedures.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 3" data-priority="HIGH" data-category="Theory, Difference Between" data-marks="3 / 4 / 7" data-search="describe the different methods of budgeting used in project management and differentiate between top-down and bottom-up approaches of budgeting. methods of budgeting (top-down vs. bottom-up & iterative) unit 3">
+        <div class="q-meta">
+          <strong>Unit 3</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Difference Between &middot; Asked: W21 (Q3c), S22 (Q3a), W22 (Q4a), S23 (Q3b), S24 (Q4c OR), W24 (Q3c), S25 (Q3b), S26 (Q3a) &middot; Total Appearances: 8 (Exact: 3, Conceptual: 8)
+        </div>
+        <h3 class="q-title">Describe the different methods of budgeting used in project management and differentiate between Top-Down and Bottom-Up approaches of budgeting.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>There are two opposite ways to build a project budget:<ul><li><strong>Top-Down Budgeting:</strong> Senior executives look at past projects and say, <em>'This bridge should cost ₹50 Crores,'</em> and split that lump sum down among departments.</li><li><strong>Bottom-Up Budgeting:</strong> Engineers price every single bag of cement, steel beam, and labor hour in the WBS from the ground up and add them together to find the total cost.</li></ul></div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>In practice, organizations also use <strong>Iterative (Negotiated) Budgeting</strong>, which combines Top-Down targets with Bottom-Up detailed estimates to reconcile discrepancies.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Methods of Project Budgeting:</strong>
+<ul>
+  <li><strong>Top-Down Budgeting:</strong> Based on historical data and senior management judgment. Total project cost is estimated first and allocated downward across WBS levels.</li>
+  <li><strong>Bottom-Up Budgeting:</strong> Detailed cost estimates (labor, material, overhead) are prepared for every individual WBS work package by technical staff and aggregated upward to determine total budget.</li>
+  <li><strong>Iterative (Negotiated) Budgeting:</strong> Both top-down and bottom-up estimates are prepared independently and reconciled through management-team negotiation.</li>
+</ul>
+<strong>2. Difference Between Top-Down and Bottom-Up Budgeting:</strong>
+<table>
+  <tr><th>Parameter</th><th>Top-Down Budgeting</th><th>Bottom-Up Budgeting</th></tr>
+  <tr><td><strong>Origin of Estimate</strong></td><td>Prepared by top/senior management.</td><td>Prepared by operational/functional staff using WBS.</td></tr>
+  <tr><td><strong>Accuracy</strong></td><td>Accurate at aggregate level, but individual task estimates may be inaccurate.</td><td>Highly accurate at detailed work-package level.</td></tr>
+  <tr><td><strong>Time &amp; Cost to Prepare</strong></td><td>Fast and inexpensive.</td><td>Time-consuming and requires significant effort.</td></tr>
+  <tr><td><strong>Risk of Overlooking Tasks</strong></td><td>Small technical tasks may be overlooked.</td><td>Rarely misses technical tasks because every WBS item is priced.</td></tr>
+  <tr><td><strong>Team Commitment</strong></td><td>Low commitment; staff feel budgets are imposed on them.</td><td>High commitment; staff own the numbers they estimated.</td></tr>
+  <tr><td><strong>Padding Risk</strong></td><td>Low risk of individual task padding.</td><td>Higher risk that staff add extra cushion ("padding") to each task.</td></tr>
+</table></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 3" data-priority="MEDIUM" data-category="Theory, Numerical / Practical" data-marks="3 / 4 / 7" data-search="explain cost estimating in projects and different methods to improve cost estimates (including learning curve). cost estimating & methods to improve cost estimates (learning curve numerical) unit 3">
+        <div class="q-meta">
+          <strong>Unit 3</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-med">MEDIUM Priority</span> &middot; Theory, Numerical / Practical &middot; Asked: S22 (Q3b), W22 (Q4c OR), S23 (Q3c), W23 (Q5a OR) &middot; Total Appearances: 4 (Exact: 1, Conceptual: 4)
+        </div>
+        <h3 class="q-title">Explain cost estimating in projects and different methods to improve cost estimates (including Learning Curve).</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Why do so many projects go over budget? Because estimating the cost of something never built before is hard. Project managers improve estimate accuracy using historical databases, parametric ratios, phased/rolling-wave estimates, and the <strong>Learning Curve</strong>—the proven rule that every time you double the number of units produced, the time per unit drops by a fixed percentage.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Learning Curve Formula:</strong> $T_n = T_1 \cdot n^b$, where $b = \frac{\ln(\text{Learning Rate})}{\ln 2}$. For Winter 2022 Q4c OR: 18 chapters, $T_1 = 21\text{ hrs}$, learning rate $r = 0.78 \implies b = \frac{\ln(0.78)}{\ln(2)} = -0.35845$.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Methods to Improve Cost Estimates:</strong>
+<ul>
+  <li><strong>Detailed WBS Decomposition:</strong> Breaking work into small work packages reduces estimation variance.</li>
+  <li><strong>Historical Data &amp; Parametric Models:</strong> Using cost-per-square-foot or cost-per-line-of-code benchmarks from past projects.</li>
+  <li><strong>Phased (Rolling-Wave) Estimation:</strong> Providing exact estimates for immediate phases and rough order-of-magnitude estimates for distant phases.</li>
+  <li><strong>Accounting for the Learning Curve:</strong> Recognizing that repetitive tasks take less time as workers gain experience ($T_n = T_1 \cdot n^b$).</li>
+  <li><strong>Independent Peer Review &amp; Contingency Reserves:</strong> Having external estimators audit numbers and adding explicit risk reserves instead of hidden padding.</li>
+</ul>
+<strong>2. Worked Numerical — Learning Curve Budget &amp; Time (GTU Winter 2022 Q4c OR):</strong>
+<ul>
+  <li><strong>Given:</strong> Number of units $N = 18$ chapters; Time for 1st chapter $T_1 = 21$ team-hours; Learning rate $r = 78\% = 0.78$; Billing rate = ₹65/hr per consultant $\times 3$ consultants = ₹195/hr; Overhead = 20%.</li>
+  <li><strong>Step 1 — Learning Exponent ($b$):</strong> $b = \frac{\ln(0.78)}{\ln(2)} = \frac{-0.24846}{0.69315} = -0.35845$.</li>
+  <li><strong>Step 2 — Total Time for 18 Chapters:</strong> Using cumulative learning curve sum $\sum_{n=1}^{18} 21 \cdot n^{-0.35845} \approx 21 \times 9.392 = 197.23\text{ team-hours}$.</li>
+  <li><strong>Step 3 — Total Budget:</strong> Direct labor cost = $197.23 \times ₹195 = ₹38,459.85$. Adding 20% overhead ($\times 1.20$) = <strong>₹46,151.82</strong> (approx. ₹46,152).</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 3" data-priority="HIGH" data-category="Theory, Numerical / Practical" data-marks="3 / 4 / 7" data-search="discuss budget uncertainty and project risk management. explain fmea (risk priority number) and quantitative risk analysis methods (emv, decision tree, monte carlo). budget uncertainty and risk management (fmea, rpn, quantitative risk analysis) unit 3">
+        <div class="q-meta">
+          <strong>Unit 3</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Numerical / Practical &middot; Asked: W21 (Q3b, Q3c OR), S22 (Q3c, Q4a, Q4b, Q4c), W22 (Q4c, Q4a OR), S23 (Q3a), W23 (Q1b), S24 (Q4a, Q4c, Q4a OR), W24 (Q3a, Q3c OR), S25 (Q3a, Q3c), S26 (Q3b OR, Q3c OR) &middot; Total Appearances: 10 (Exact: 3, Conceptual: 10)
+        </div>
+        <h3 class="q-title">Discuss budget uncertainty and project risk management. Explain FMEA (Risk Priority Number) and Quantitative Risk Analysis methods (EMV, Decision Tree, Monte Carlo).</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div><strong>Budget Uncertainty</strong> happens because estimates are made months before money is spent—prices rise, scope changes, or technical bugs appear. <strong>Risk Management</strong> is the systematic shield against this uncertainty: identify what could go wrong, measure how bad and how likely it is, and prepare a response plan before it hits.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Causes of Budget Uncertainty:</strong> Price escalation/inflation, incomplete initial scope, optimistic estimates, technological unknowns, and schedule delays.<br><strong>Risk Management Steps:</strong> (1) Risk Identification, (2) Qualitative &amp; Quantitative Risk Analysis, (3) Risk Response Planning (Avoid, Transfer, Mitigate, Accept), (4) Risk Monitoring &amp; Control.<br><strong>FMEA &amp; RPN:</strong> Failure Mode and Effect Analysis calculates $\text{RPN} = \text{Severity (S)} \times \text{Likelihood/Occurrence (O)} \times \text{Detectability (D)}$ (each rated 1–10). Higher RPN gets top priority.<br><strong>Quantitative Risk Analysis Methods:</strong> Expected Monetary Value ($\text{EMV} = \text{Probability} \times \text{Monetary Impact}$), Decision Tree Analysis, Sensitivity Analysis, and Monte Carlo Simulation.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Budget Uncertainty &amp; Causes of Budget Changes:</strong><br>
+Budget uncertainty refers to the variance between estimated baseline costs and actual project expenditure caused by: (a) raw material and labor price inflation, (b) incomplete initial scope definition, (c) unexpected technical difficulties, (d) schedule delays increasing overhead, and (e) design changes requested by the client.<br>
+<strong>2. Risk Management Process:</strong>
+<ul>
+  <li><strong>Risk Identification:</strong> Listing potential technical, financial, and schedule risks (e.g., brainstorming, Delphi technique, checklists).</li>
+  <li><strong>Risk Analysis:</strong> Assessing probability and impact qualitatively or quantitatively.</li>
+  <li><strong>Risk Response Strategies:</strong> <em>Avoid</em> (change plan to eliminate risk), <em>Transfer</em> (insurance/fixed-price contract), <em>Mitigate</em> (reduce probability/impact), and <em>Accept</em> (create contingency reserve).</li>
+</ul>
+<strong>3. Failure Mode and Effect Analysis (FMEA) &amp; RPN:</strong><br>
+FMEA systematically identifies potential failure modes and ranks them using the <strong>Risk Priority Number (RPN)</strong>:<br>
+$$\text{RPN} = \text{Severity (S)} \times \text{Likelihood (L)} \times \text{Detectability (D)}$$
+where S = seriousness of impact (1–10), L = probability of occurrence (1–10), and D = difficulty of detecting the failure before harm occurs (1–10).<br>
+<strong>4. Quantitative Risk Analysis Methods:</strong>
+<ul>
+  <li><strong>Expected Monetary Value (EMV):</strong> Calculates average financial outcome of uncertain scenarios: $\text{EMV} = \sum (P_i \times \text{Impact}_i)$.</li>
+  <li><strong>Monte Carlo Simulation:</strong> Runs thousands of randomized computer iterations using probability distributions of task costs/durations to generate a cumulative probability curve for total project cost/completion.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="3 / 4 / 7" data-search="explain the gantt chart, its purpose in project scheduling, and its limitations in representing complex project schedules. gantt chart: concept, advantages & limitations unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: W21 (Q3a OR), S22 (Q5b), S23 (Q4c), W23 (Q3a), W24 (Q4c OR), S25 (Q3b OR) &middot; Total Appearances: 6 (Exact: 4, Conceptual: 6)
+        </div>
+        <h3 class="q-title">Explain the Gantt chart, its purpose in project scheduling, and its limitations in representing complex project schedules.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Invented by Henry Gantt around 1917, a <strong>Gantt Chart</strong> is the simplest visual timeline in project management. You list tasks down the left side and draw horizontal bars across a calendar on the right showing when each task starts and finishes.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>While managers love Gantt charts for executive presentations because anyone can read them in 5 seconds, they struggle on massive projects because basic Gantt charts do not clearly show complex predecessor-successor dependencies or distinguish critical activities from non-critical ones.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Gantt Chart:</strong><br>
+A Gantt chart is a horizontal bar chart used in project scheduling that illustrates project activities along the vertical axis against time along the horizontal axis. The position and length of each bar represent the start date, duration, and end date of the activity.<br>
+<div class="diagram-box">
+  <svg width="500" height="150" viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg">
+    <line x1="120" y1="25" x2="120" y2="125" stroke="#64748b"/>
+    <line x1="120" y1="125" x2="470" y2="125" stroke="#64748b"/>
+    <text x="160" y="18" font-size="10" fill="#475569">Wk 1</text>
+    <text x="230" y="18" font-size="10" fill="#475569">Wk 2</text>
+    <text x="300" y="18" font-size="10" fill="#475569">Wk 3</text>
+    <text x="370" y="18" font-size="10" fill="#475569">Wk 4</text>
+    <text x="440" y="18" font-size="10" fill="#475569">Wk 5</text>
+    <text x="110" y="45" text-anchor="end" font-size="11" font-weight="bold">Task A: Design</text>
+    <rect x="125" y="33" width="130" height="16" rx="3" fill="#1e3a8a"/>
+    <text x="110" y="75" text-anchor="end" font-size="11" font-weight="bold">Task B: Coding</text>
+    <rect x="255" y="63" width="140" height="16" rx="3" fill="#0f766e"/>
+    <text x="110" y="105" text-anchor="end" font-size="11" font-weight="bold">Task C: Testing</text>
+    <rect x="395" y="93" width="70" height="16" rx="3" fill="#d97706"/>
+  </svg>
+  <div class="diagram-caption">Sample Gantt Chart displaying task durations across project weeks.</div>
+</div>
+<strong>2. Purpose / Advantages:</strong> Simple to construct and understand; clearly displays planned vs. actual progress; useful for communicating schedules to clients and top management.<br>
+<strong>3. Limitations:</strong>
+<ul>
+  <li>Does not clearly depict complex interdependencies between hundreds of tasks.</li>
+  <li>Does not explicitly highlight the <strong>Critical Path</strong> or available float/slack.</li>
+  <li>Difficult to update manually when schedules change frequently in large projects.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="HIGH" data-category="Theory, Difference Between, Definition-Based" data-marks="3 / 4 / 7" data-search="differentiate between pert and cpm. explain fulkerson's rule for numbering nodes, burst/merge events, and types of float. pert vs. cpm, aoa vs. aon, fulkerson's rule & network terminology unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Difference Between, Definition-Based &middot; Asked: W21 (Q3b OR), S22 (Q4a, Q4b, Q4c), S23 (Q4a, Q4b), W23 (Q3c), W24 (Q4c), S25 (Q3a OR, Q3c OR), S26 (Q4a, Q4b) &middot; Total Appearances: 10 (Exact: 4, Conceptual: 10)
+        </div>
+        <h3 class="q-title">Differentiate between PERT and CPM. Explain Fulkerson's rule for numbering nodes, Burst/Merge events, and types of Float.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Both <strong>CPM</strong> and <strong>PERT</strong> draw the project as a connected arrow network to find the longest path (the Critical Path). The key difference is certainty: <strong>CPM</strong> is used when you know exact task times (like construction), while <strong>PERT</strong> is used when times are uncertain (like R&amp;D), so it uses three estimates: Optimistic ($t_o$), Most Likely ($t_m$), and Pessimistic ($t_p$).</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>PERT Expected Time &amp; Variance:</strong> $t_e = \frac{t_o + 4t_m + t_p}{6}$, Variance $\sigma^2 = \left(\frac{t_p - t_o}{6}\right)^2$ (Beta distribution).<br><strong>Key Definitions:</strong><ul><li><strong>Burst Event:</strong> A node from which two or more activities emerge simultaneously.</li><li><strong>Merge Event:</strong> A node at which two or more activities terminate simultaneously.</li><li><strong>Total Float ($TF$):</strong> Maximum time an activity can be delayed without delaying the project ($LF - EF$ or $LS - ES$).</li><li><strong>Free Float ($FF$):</strong> Delay possible without delaying the Early Start of the next activity ($ES_j - EF_i$).</li><li><strong>Independent Float ($IF$):</strong> Delay possible even if all predecessors finish late and successors start early.</li></ul></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Difference Between PERT and CPM:</strong>
+<table>
+  <tr><th>Feature</th><th>PERT (Program Evaluation &amp; Review Technique)</th><th>CPM (Critical Path Method)</th></tr>
+  <tr><td><strong>Nature of Model</strong></td><td>Probabilistic (accounts for time uncertainty).</td><td>Deterministic (assumes known, fixed durations).</td></tr>
+  <tr><td><strong>Orientation</strong></td><td>Event-oriented.</td><td>Activity-oriented.</td></tr>
+  <tr><td><strong>Time Estimates</strong></td><td>Three estimates: Optimistic ($t_o$), Most Likely ($t_m$), Pessimistic ($t_p$); $t_e = (t_o + 4t_m + t_p)/6$.</td><td>Single deterministic time estimate per activity.</td></tr>
+  <tr><td><strong>Cost Consideration</strong></td><td>Focuses primarily on time; cost is assumed proportional to time.</td><td>Explicitly analyzes time-cost trade-offs (Crashing).</td></tr>
+  <tr><td><strong>Typical Application</strong></td><td>R&amp;D, aerospace, software, and non-repetitive projects.</td><td>Construction, civil engineering, and maintenance projects.</td></tr>
+</table>
+<strong>2. Fulkerson's Rule for Numbering Nodes (Events):</strong>
+<ol>
+  <li>Identify the <strong>initial event</strong> (having no incoming arrows) and assign it number <strong>1</strong>.</li>
+  <li>Delete all arrows emerging from node 1; this creates one or more new initial events. Number them sequentially (2, 3, ...).</li>
+  <li>Continue deleting outgoing arrows and numbering newly exposed initial events until the final terminal event is numbered.</li>
+  <li><em>Rule check:</em> Every arrow $(i, j)$ must satisfy $i &lt; j$ (tail number strictly less than head number).</li>
+</ol>
+<strong>3. Definitions (GTU Summer 2026 Q4a &amp; Q4b):</strong>
+<ul>
+  <li><strong>Burst Event:</strong> An event/node from which multiple activities branch out simultaneously.</li>
+  <li><strong>Merge Event:</strong> An event/node where two or more incoming activities converge.</li>
+  <li><strong>Types of Float:</strong> <em>Total Float</em> ($LS - ES$) is spare time without delaying project completion; <em>Free Float</em> is spare time without delaying successor's Early Start; <em>Independent Float</em> is spare time available regardless of predecessor/successor delays.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="HIGH" data-category="Numerical / Practical, Diagram-Based" data-marks="7" data-search="solve the gtu summer 2026 (q4c) and summer 2024 (q5c) cpm network numericals: construct the network diagram, compute earliest/latest event times, and find the critical path. critical path method (cpm) network numericals (summer 2026, summer 2024, winter 2022, summer 2022) unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Numerical / Practical, Diagram-Based &middot; Asked: S22 (Q5c, Q5c OR), W22 (Q5c), S24 (Q5c), S26 (Q4c) &middot; Total Appearances: 5 (Exact: 1, Conceptual: 5)
+        </div>
+        <h3 class="q-title">Solve the GTU Summer 2026 (Q4c) and Summer 2024 (Q5c) CPM Network Numericals: Construct the network diagram, compute Earliest/Latest event times, and find the Critical Path.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>To solve any CPM numerical in 5 minutes without mistakes: (1) Draw the network left-to-right; (2) Do a <strong>Forward Pass</strong> adding durations and taking the <strong>MAXIMUM</strong> at merge nodes to get Earliest Time ($E$); (3) Do a <strong>Backward Pass</strong> from the end subtracting durations and taking the <strong>MINIMUM</strong> at burst nodes to get Latest Time ($L$); (4) Connect nodes where $E = L$ and activity duration equals $E_j - E_i$ — that is your <strong>Critical Path</strong>!</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Complete Step-by-Step Verification of GTU Summer 2026 (Q4c):</strong><br>Activities: 1-2(4), 1-3(1), 2-4(1), 3-4(1), 3-5(6), 4-9(5), 5-6(4), 5-7(8), 6-8(1), 7-8(2), 8-10(5), 9-10(7).<br><strong>Forward Pass ($E_j = \max(E_i + t_{ij})$):</strong><br>$E_1 = 0$<br>$E_2 = 0 + 4 = 4$<br>$E_3 = 0 + 1 = 1$<br>$E_4 = \max(E_2+1, E_3+1) = \max(5, 2) = 5$<br>$E_5 = E_3 + 6 = 1 + 6 = 7$<br>$E_6 = E_5 + 4 = 7 + 4 = 11$<br>$E_7 = E_5 + 8 = 7 + 8 = 15$<br>$E_8 = \max(E_6+1, E_7+2) = \max(12, 17) = 17$<br>$E_9 = E_4 + 5 = 5 + 5 = 10$<br>$E_{10} = \max(E_8+5, E_9+7) = \max(22, 17) = 22\text{ weeks}$.<br><strong>Backward Pass ($L_i = \min(L_j - t_{ij})$):</strong><br>$L_{10} = 22$; $L_9 = 22 - 7 = 15$; $L_8 = 22 - 5 = 17$; $L_7 = 17 - 2 = 15$; $L_6 = 17 - 1 = 16$; $L_5 = \min(L_6-4, L_7-8) = \min(12, 7) = 7$; $L_4 = 15 - 5 = 10$; $L_3 = \min(L_4-1, L_5-6) = \min(9, 1) = 1$; $L_2 = 10 - 1 = 9$; $L_1 = \min(L_2-4, L_3-1) = \min(5, 0) = 0$.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>Solution to GTU Summer 2026 Q4(c):</strong><br>
+<strong>1. Network Diagram (Activity-on-Arrow):</strong>
+<div class="diagram-box">
+  <svg width="620" height="190" viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1e3a8a"/></marker></defs>
+    <!-- Critical path arrows in red -->
+    <line x1="40" y1="95" x2="115" y2="140" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="135" y1="145" x2="225" y2="145" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="245" y1="145" x2="335" y2="165" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="355" y1="165" x2="445" y2="145" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="465" y1="140" x2="555" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+    <!-- Non-critical arrows -->
+    <line x1="40" y1="90" x2="115" y2="45" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="135" y1="45" x2="225" y2="45" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="132" y1="135" x2="228" y2="55" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="245" y1="45" x2="445" y2="45" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="465" y1="45" x2="555" y2="90" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="245" y1="140" x2="335" y2="105" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="355" y1="105" x2="445" y2="135" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Nodes -->
+    <circle cx="30" cy="92" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="30" y="96" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+    <circle cx="125" cy="45" r="14" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="125" y="49" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+    <circle cx="125" cy="145" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="125" y="149" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+    <circle cx="235" cy="45" r="14" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="235" y="49" text-anchor="middle" font-size="11" font-weight="bold">4</text>
+    <circle cx="235" cy="145" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="235" y="149" text-anchor="middle" font-size="11" font-weight="bold">5</text>
+    <circle cx="345" cy="105" r="14" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="345" y="109" text-anchor="middle" font-size="11" font-weight="bold">6</text>
+    <circle cx="345" cy="165" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="345" y="169" text-anchor="middle" font-size="11" font-weight="bold">7</text>
+    <circle cx="455" cy="145" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="455" y="149" text-anchor="middle" font-size="11" font-weight="bold">8</text>
+    <circle cx="455" cy="45" r="14" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="455" y="49" text-anchor="middle" font-size="11" font-weight="bold">9</text>
+    <circle cx="565" cy="92" r="14" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="565" y="96" text-anchor="middle" font-size="11" font-weight="bold">10</text>
+    <!-- Labels -->
+    <text x="72" y="60" font-size="10">4</text><text x="72" y="132" font-size="10" fill="#dc2626" font-weight="bold">1</text>
+    <text x="180" y="38" font-size="10">1</text><text x="172" y="92" font-size="10">1</text>
+    <text x="180" y="158" font-size="10" fill="#dc2626" font-weight="bold">6</text>
+    <text x="345" y="38" font-size="10">5</text><text x="288" y="116" font-size="10">4</text>
+    <text x="288" y="168" font-size="10" fill="#dc2626" font-weight="bold">8</text>
+    <text x="400" y="114" font-size="10">1</text><text x="400" y="168" font-size="10" fill="#dc2626" font-weight="bold">2</text>
+    <text x="515" y="60" font-size="10">7</text><text x="515" y="132" font-size="10" fill="#dc2626" font-weight="bold">5</text>
+  </svg>
+  <div class="diagram-caption">AOA Network Diagram for GTU Summer 2026 Q4(c). Red path indicates the Critical Path.</div>
+</div>
+<strong>2. Earliest ($E$) and Latest ($L$) Event Times:</strong>
+<table>
+  <tr><th>Event (Node)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+  <tr><td><strong>Earliest Time ($E$)</strong></td><td>0</td><td>4</td><td>1</td><td>5</td><td>7</td><td>11</td><td>15</td><td>17</td><td>10</td><td>22</td></tr>
+  <tr><td><strong>Latest Time ($L$)</strong></td><td>0</td><td>9</td><td>1</td><td>10</td><td>7</td><td>16</td><td>15</td><td>17</td><td>15</td><td>22</td></tr>
+  <tr><td><strong>Slack ($L - E$)</strong></td><td><strong>0</strong></td><td>5</td><td><strong>0</strong></td><td>5</td><td><strong>0</strong></td><td>5</td><td><strong>0</strong></td><td><strong>0</strong></td><td>5</td><td><strong>0</strong></td></tr>
+</table>
+<strong>3. Critical Path &amp; Project Duration:</strong><br>
+Connecting nodes with zero slack ($E = L$): <strong>1 &rarr; 3 &rarr; 5 &rarr; 7 &rarr; 8 &rarr; 10</strong>.<br>
+Total Project Completion Time = $1 + 6 + 8 + 2 + 5 =$ <strong>22 weeks</strong>.<br>
+<em>(Note: For GTU Summer 2024 Q5c, the Critical Path is 1 &rarr; 3 &rarr; 5 &rarr; 7 &rarr; 8 with duration $7 + 6 + 2 + 6 = 21\text{ days}$.)</em></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="3 / 4 / 7" data-search="define resource loading and resource leveling. explain the importance of resource allocation, factors affecting resource loading, and consequences of resource overloading. resource allocation, resource loading & resource leveling unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: W21 (Q4a, Q4b, Q4c), S22 (Q5a OR), W22 (Q5a, Q5b), S23 (Q4b OR, Q4c OR), W23 (Q3b, Q4a, Q4b), S24 (Q5a, Q5b), W24 (Q4a, Q4a OR), S25 (Q5c), S26 (Q4a OR, Q4b OR, Q4c OR) &middot; Total Appearances: 11 (Exact: 4, Conceptual: 11)
+        </div>
+        <h3 class="q-title">Define Resource Loading and Resource Leveling. Explain the importance of resource allocation, factors affecting resource loading, and consequences of resource overloading.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Suppose you have 4 electricians on your payroll, but your project schedule requires 9 electricians on Tuesday and 1 electrician on Wednesday. That uneven spike is revealed by <strong>Resource Loading</strong> (plotting daily demand). Smoothing those peaks and valleys by shifting non-critical tasks within their slack so you never exceed 4 electricians is called <strong>Resource Leveling</strong>.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Priority Rules for Constrained Resource Allocation:</strong> As Soon As Possible (ASAP), As Late As Possible (ALAP), Shortest Task Duration First, Minimum Slack First, Most Critical Followers, and Most Successors.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Definitions:</strong>
+<ul>
+  <li><strong>Resource Loading:</strong> The process of assigning and plotting the total quantity of specific resources (manpower, equipment, materials) required by scheduled project activities during each time period.</li>
+  <li><strong>Resource Leveling (Smoothing):</strong> A scheduling technique that adjusts start and finish dates of non-critical activities (using available float) to minimize sharp fluctuations in resource demand and keep usage within available limits.</li>
+</ul>
+<strong>2. Importance of Resource Allocation:</strong> Prevents idle time and costly overtime, resolves bottlenecks when multiple projects compete for scarce specialists, and keeps project costs predictable.<br>
+<strong>3. Factors Affecting Resource Loading:</strong> (a) Activity durations and precedence constraints, (b) Availability and skill level of manpower/machinery, (c) Multi-project resource sharing, (d) Project life cycle shape (S-type vs. J-type), and (e) Calendar/working-hour restrictions.<br>
+<strong>4. Consequences of Resource Overloading:</strong>
+<ul>
+  <li>Employee burnout, fatigue, and sharp decline in productivity.</li>
+  <li>Increased error rates, rework, and safety hazards.</li>
+  <li>High overtime costs and unexpected schedule slippages.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="HIGH" data-category="Theory, Numerical / Practical" data-marks="3 / 4 / 7" data-search="define crashing of networks, normal time, crash time, normal cost, and direct vs. indirect cost. solve the gtu summer 2024 (q5c or) project crashing numerical. crashing a project network (theory & time-cost numerical) unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Numerical / Practical &middot; Asked: W22 (Q5c OR), S24 (Q5c OR), W24 (Q4b), S25 (Q4a, Q5a OR, Q5b OR) &middot; Total Appearances: 5 (Exact: 2, Conceptual: 5)
+        </div>
+        <h3 class="q-title">Define Crashing of Networks, Normal Time, Crash Time, Normal Cost, and Direct vs. Indirect Cost. Solve the GTU Summer 2024 (Q5c OR) Project Crashing Numerical.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Suppose a client offers a bonus if you finish a 20-day project in 19 days, or charges a penalty after day 19. To finish faster, you pay extra for overtime or extra machinery—this is called <strong>Crashing</strong>. Rule #1 of Crashing: <strong>Only crash activities on the Critical Path</strong>, and always pick the critical activity with the <strong>lowest Cost Slope</strong> (cheapest cost per day saved)!</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Key Formula:</strong> $\text{Cost Slope} = \frac{\text{Crash Cost} - \text{Normal Cost}}{\text{Normal Time} - \text{Crash Time}}$.<br><strong>Verification of GTU Summer 2024 Q5(c) OR:</strong><br>Paths in network:<ul><li>Path 1: 1–2–4–6–7 = $6 + 5 + 8 + 3 = 22\text{ days}$ (Critical Path!)</li><li>Path 2: 1–2–5–6–7 = $6 + 3 + 4 + 3 = 16\text{ days}$</li><li>Path 3: 1–3–4–6–7 = $4 + 6 + 8 + 3 = 21\text{ days}$</li></ul>Normal Direct Cost = $600+600+500+450+900+800+400+450 = \text{Rs. } 4,700$.<br>Normal Duration = 22 days. Penalty applies in excess of 19 days ($22 - 19 = 3\text{ days} \times \text{Rs. } 200 = \text{Rs. } 600$). Overhead = $22 \times \text{Rs. } 400 = \text{Rs. } 8,800$.<br><strong>Total Normal Cost</strong> = $4,700 + 8,800 + 600 = \text{Rs. } 14,100$.<br><strong>Cost Slopes on Critical Path (1–2–4–6–7):</strong><ul><li>Activity 1–2: $(1000-600)/(6-4) = \text{Rs. } 200/\text{day}$ (Lowest!)</li><li>Activity 2–4: $(1500-500)/(5-3) = \text{Rs. } 500/\text{day}$</li><li>Activity 4–6: $(3000-800)/(8-4) = \text{Rs. } 550/\text{day}$</li><li>Activity 6–7: $(800-450)/(3-2) = \text{Rs. } 350/\text{day}$</li></ul>Crash Activity 1–2 by 1 day (6 &rarr; 5 days): New duration = 21 days (Path 1 = 21, Path 3 = 21). Extra crash cost = Rs. 200. Savings in Overhead = Rs. 400 + Savings in Penalty = Rs. 200 = Rs. 600 saved. Net Benefit = $600 - 200 =$ <strong>Rs. 400</strong>.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Definitions:</strong>
+<ul>
+  <li><strong>Crashing of Networks:</strong> The deliberate reduction of total project duration by allocating additional resources (overtime, extra shifts) to critical path activities at minimum incremental cost.</li>
+  <li><strong>Normal Time &amp; Normal Cost:</strong> Standard time required to complete an activity under normal working conditions and its associated direct cost.</li>
+  <li><strong>Crash Time &amp; Crash Cost:</strong> Minimum possible duration to complete an activity with maximum resource deployment and its higher direct cost.</li>
+  <li><strong>Direct vs. Indirect Cost:</strong> Direct costs (labor, materials) are tied to specific activities and rise when crashed; Indirect costs (overhead, supervision, penalties) depend on total project duration and decrease when project duration is shortened.</li>
+</ul>
+<strong>2. Worked Numerical — Project Crashing (GTU Summer 2024 Q5c OR):</strong><br>
+<strong>Step 1 — Identify Critical Path &amp; Normal Duration:</strong>
+<ul>
+  <li>Path 1–2–4–6–7 = $6 + 5 + 8 + 3 =$ <strong>22 days (Critical Path)</strong></li>
+  <li>Path 1–3–4–6–7 = $4 + 6 + 8 + 3 = 21\text{ days}$</li>
+  <li>Path 1–2–5–6–7 = $6 + 3 + 4 + 3 = 16\text{ days}$</li>
+</ul>
+<strong>Step 2 — Total Cost at Normal Duration (22 Days):</strong><br>
+Normal Direct Cost = $\sum \text{Normal Costs} = \text{Rs. } 4,700$.<br>
+Indirect Overhead Cost = $22 \times 400 = \text{Rs. } 8,800$.<br>
+Penalty Cost (for $22 - 19 = 3\text{ days}$) = $3 \times 200 = \text{Rs. } 600$.<br>
+Total Cost (22 days) = $4,700 + 8,800 + 600 =$ <strong>Rs. 14,100</strong>.<br>
+<strong>Step 3 — Cost Slopes of Critical Activities:</strong><br>
+$\text{Cost Slope} = \frac{\text{Crash Cost} - \text{Normal Cost}}{\text{Normal Time} - \text{Crash Time}}$<br>
+Act (1–2): $(1000-600)/(6-4) =$ <strong>Rs. 200/day</strong> (Minimum); Act (2–4): Rs. 500/day; Act (4–6): Rs. 550/day; Act (6–7): Rs. 350/day.<br>
+<strong>Step 4 — Crash by 1 Day (Activity 1–2 from 6 to 5 days):</strong><br>
+New Project Duration = <strong>21 days</strong>.<br>
+New Direct Cost = $4,700 + 200 = \text{Rs. } 4,900$.<br>
+New Indirect Cost = $21 \times 400 = \text{Rs. } 8,400$.<br>
+New Penalty Cost ($21 - 19 = 2\text{ days}$) = $2 \times 200 = \text{Rs. } 400$.<br>
+Total Cost (21 days) = $4,900 + 8,400 + 400 =$ <strong>Rs. 13,700</strong>.<br>
+<strong>Conclusion:</strong> <strong>Yes</strong>, crashing by 1 day reduces total cost from Rs. 14,100 to Rs. 13,700, giving a net cost benefit of <strong>Rs. 400</strong>.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 4" data-priority="MEDIUM" data-category="Theory" data-marks="3 / 4 / 7" data-search="what is project simulation / monte carlo simulation? explain the steps of the simulation process along with its advantages and disadvantages. project simulation & monte carlo simulation unit 4">
+        <div class="q-meta">
+          <strong>Unit 4</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-med">MEDIUM Priority</span> &middot; Theory &middot; Asked: S22 (Q3c OR, Q5a), W23 (Q4b OR) &middot; Total Appearances: 3 (Exact: 1, Conceptual: 3)
+        </div>
+        <h3 class="q-title">What is Project Simulation / Monte Carlo Simulation? Explain the steps of the simulation process along with its advantages and disadvantages.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>In real life, multiple paths in a project network can become critical if sub-critical tasks get delayed—something standard PERT ignores because PERT only looks at the single longest average path. <strong>Monte Carlo Simulation</strong> uses a computer to run the project 10,000 times with random durations picked from each task's probability distribution, revealing the true probability of finishing on time.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div>Simulation builds a mathematical model of the project network, generates random numbers to sample activity durations, calculates total project duration for each trial, and builds a frequency histogram showing the exact confidence level (e.g., 85% probability of finishing within 30 weeks).</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Project / Monte Carlo Simulation:</strong><br>
+Monte Carlo Simulation is a computerized quantitative technique that models project schedule and cost uncertainty by running thousands of randomized trials using probability distributions of individual activity durations/costs to determine the probability distribution of overall project completion.<br>
+<strong>2. Steps in the Simulation Process:</strong>
+<ol>
+  <li><strong>Define the Network Model:</strong> Construct the project logic network and identify uncertain activities.</li>
+  <li><strong>Assign Probability Distributions:</strong> Specify optimistic, most likely, and pessimistic estimates (Triangular or Beta distributions) for each activity.</li>
+  <li><strong>Generate Random Samples:</strong> Use random numbers to select a simulated duration for every activity in Trial 1.</li>
+  <li><strong>Compute Project Outcome:</strong> Calculate the critical path and total project duration/cost for that trial.</li>
+  <li><strong>Repeat &amp; Analyze:</strong> Repeat for 1,000–10,000 iterations and generate a cumulative probability distribution curve.</li>
+</ol>
+<strong>3. Advantages &amp; Disadvantages:</strong>
+<ul>
+  <li><strong>Advantages:</strong> Accounts for merge-event bias (near-critical paths becoming critical); provides realistic confidence intervals.</li>
+  <li><strong>Disadvantages:</strong> Requires specialized software and reliable input probability distributions; time-consuming to model complex logic.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 5" data-priority="HIGH" data-category="Theory, Diagram-Based" data-marks="3 / 4 / 7" data-search="explain the plan-monitor-control cycle, types of project control (cybernetic, go/no-go, post-control), and data collection/reporting formats. plan-monitor-control cycle, data collection & project control system unit 5">
+        <div class="q-meta">
+          <strong>Unit 5</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based &middot; Asked: W21 (Q5a, Q5c, Q5b OR, Q5c OR), S22 (Q5b OR), W22 (Q3b OR), S23 (Q5b), W23 (Q1a, Q4c OR, Q5c, Q5c OR), S24 (Q3b OR), W24 (Q5a, Q5b, Q5c, Q5a OR), S25 (Q4b OR, Q5b OR), S26 (Q5a) &middot; Total Appearances: 10 (Exact: 3, Conceptual: 10)
+        </div>
+        <h3 class="q-title">Explain the Plan-Monitor-Control cycle, types of project control (Cybernetic, Go/No-Go, Post-control), and data collection/reporting formats.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Driving a car without looking through the windshield is like running a project without a <strong>Control System</strong>. You make a <strong>Plan</strong> (the route), <strong>Monitor</strong> actual progress (check speedometer &amp; GPS), compare actual vs. planned, and take <strong>Control</strong> action (steer back onto the road) whenever you drift off course.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Three Types of Control Systems:</strong><ol><li><strong>Cybernetic Control (Steering Control):</strong> Continuous, automatic feedback loop that detects variance and triggers corrective action (e.g., thermostat or weekly sprint burn-down tracking).</li><li><strong>Go/No-Go Control:</strong> Gate-based checkpoints where specific testing conditions must be met before proceeding to the next phase.</li><li><strong>Post-Control (Post-Performance Review):</strong> Retrospective evaluation after project completion to capture lessons learned for future projects.</li></ol><strong>Data Collection Formats:</strong> Frequency counts, raw numbers, subjective numeric ratings, indicators/surrogates, and verbal/written milestone reports.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. The Plan–Monitor–Control Cycle:</strong><br>
+Project control is a closed-loop feedback process ensuring project objectives are achieved despite real-world disruptions:
+<div class="diagram-box">
+  <svg width="480" height="110" viewBox="0 0 480 110" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="30" width="110" height="36" rx="5" fill="#1e3a8a"/>
+    <text x="75" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">1. PLAN (Baseline)</text>
+    <line x1="130" y1="48" x2="180" y2="48" stroke="#1e3a8a" stroke-width="2"/>
+    <rect x="180" y="30" width="115" height="36" rx="5" fill="#0f766e"/>
+    <text x="237" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">2. MONITOR (Data)</text>
+    <line x1="295" y1="48" x2="345" y2="48" stroke="#1e3a8a" stroke-width="2"/>
+    <rect x="345" y="30" width="115" height="36" rx="5" fill="#d97706"/>
+    <text x="402" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">3. CONTROL (Action)</text>
+    <path d="M 402 66 L 402 92 L 75 92 L 75 66" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4"/>
+    <text x="238" y="87" text-anchor="middle" font-size="10" fill="#334155">Feedback &amp; Corrective Adjustment</text>
+  </svg>
+  <div class="diagram-caption">Closed-loop Plan-Monitor-Control Cycle in Project Management.</div>
+</div>
+<strong>2. Three Types of Project Control:</strong>
+<ul>
+  <li><strong>Cybernetic Control:</strong> Continuous automatic monitoring where actual outputs are compared against standards and deviations trigger immediate corrective feedback.</li>
+  <li><strong>Go / No-Go Control:</strong> Milestone-gate control requiring formal testing or approval before moving to the next phase.</li>
+  <li><strong>Post-Control:</strong> Reviewing completed project performance to document lessons learned for future projects.</li>
+</ul>
+<strong>3. Data Reporting Types &amp; Advantages:</strong> Routine status reports, Exception reports (highlighting only variances), and Special analysis reports. Advantages include early problem detection, accountability, and accurate stakeholder communication.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 5" data-priority="HIGH" data-category="Theory, Diagram-Based, Numerical / Practical" data-marks="4 / 7" data-search="explain earned value analysis (eva) and the earned value chart in detail with a diagram and key formulas (sv, cv, spi, cpi, eac). earned value analysis (eva) & earned value chart with diagram unit 5">
+        <div class="q-meta">
+          <strong>Unit 5</strong> &middot; 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Diagram-Based, Numerical / Practical &middot; Asked: W21 (Q5b), W22 (Q2b), S23 (Q5c), W23 (Q5b), S24 (Q2b), W24 (Q5b OR), S26 (Q5b) &middot; Total Appearances: 7 (Exact: 4, Conceptual: 7)
+        </div>
+        <h3 class="q-title">Explain Earned Value Analysis (EVA) and the Earned Value Chart in detail with a diagram and key formulas (SV, CV, SPI, CPI, EAC).</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Suppose you budgeted ₹10,000 to paint 10 rooms in 10 days (₹1,000/room). By Day 5, you spent ₹6,000, but only painted 4 rooms! If you only compare Budget vs. Actual Spend, you think you saved money—but you are actually behind schedule AND over budget! <strong>Earned Value Analysis (EVA)</strong> solves this by measuring the budgeted value of the work <em>actually completed</em> ($EV = 4 \times ₹1,000 = ₹4,000$).</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Core EVA Metrics:</strong><ul><li><strong>PV (Planned Value / BCWS):</strong> Budgeted cost of work scheduled to be done by today.</li><li><strong>EV (Earned Value / BCWP):</strong> Budgeted cost of work actually performed/completed.</li><li><strong>AC (Actual Cost / ACWP):</strong> Actual money spent on the work performed.</li></ul><strong>Variances &amp; Indices:</strong><ul><li><strong>Schedule Variance ($SV = EV - PV$):</strong> Negative = Behind schedule.</li><li><strong>Cost Variance ($CV = EV - AC$):</strong> Negative = Over budget.</li><li><strong>Schedule Performance Index ($SPI = EV / PV$):</strong> $&lt; 1$ means behind schedule.</li><li><strong>Cost Performance Index ($CPI = EV / AC$):</strong> $&lt; 1$ means over budget.</li><li><strong>Estimate at Completion ($EAC = BAC / CPI$):</strong> Forecasts total final project cost based on current cost efficiency.</li></ul></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Earned Value Analysis (EVA):</strong><br>
+EVA is an objective project control technique that integrates scope, schedule, and cost measurements to assess true project performance and forecast final completion cost and date.<br>
+<div class="diagram-box">
+  <svg width="520" height="190" viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
+    <line x1="60" y1="155" x2="470" y2="155" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="60" y1="20" x2="60" y2="155" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Status Date line -->
+    <line x1="290" y1="25" x2="290" y2="155" stroke="#94a3b8" stroke-dasharray="5"/>
+    <text x="290" y="168" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Status Date (Today)</text>
+    <!-- AC Curve (Highest) -->
+    <path d="M 60 155 Q 180 125, 290 50" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="300" y="52" font-size="11" font-weight="bold" fill="#dc2626">AC (Actual Cost)</text>
+    <!-- PV Curve (Middle) -->
+    <path d="M 60 155 Q 200 120, 440 30" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+    <text x="445" y="32" font-size="11" font-weight="bold" fill="#1e3a8a">BAC</text>
+    <text x="245" y="78" font-size="11" font-weight="bold" fill="#1e3a8a">PV</text>
+    <!-- EV Curve (Lowest) -->
+    <path d="M 60 155 Q 190 135, 290 105" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="300" y="108" font-size="11" font-weight="bold" fill="#0f766e">EV (Earned Value)</text>
+    <!-- Variance brackets -->
+    <line x1="286" y1="50" x2="286" y2="105" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="280" y="75" text-anchor="end" font-size="10" fill="#dc2626">CV = EV - AC</text>
+    <text x="35" y="90" text-anchor="middle" font-size="10" transform="rotate(-90 35,90)" fill="#334155">Cumulative Cost / Value</text>
+  </svg>
+  <div class="diagram-caption">Earned Value Chart illustrating PV, EV, AC, Cost Variance (CV), and Schedule Variance (SV).</div>
+</div>
+<strong>2. Key EVA Parameters &amp; Formulas:</strong>
+<ul>
+  <li><strong>Planned Value (PV):</strong> Authorized budget assigned to scheduled work to be accomplished up to the status date.</li>
+  <li><strong>Earned Value (EV):</strong> Budgeted value of physical work actually completed up to the status date.</li>
+  <li><strong>Actual Cost (AC):</strong> Total actual expenditure incurred in performing the work.</li>
+  <li><strong>Cost Variance ($CV = EV - AC$):</strong> Negative value indicates cost overrun; positive indicates under budget.</li>
+  <li><strong>Schedule Variance ($SV = EV - PV$):</strong> Negative value indicates behind schedule; positive indicates ahead of schedule.</li>
+  <li><strong>Cost Performance Index ($CPI = EV / AC$) &amp; Schedule Performance Index ($SPI = EV / PV$):</strong> Values $&lt; 1.0$ indicate unfavorable performance.</li>
+  <li><strong>Forecasting Final Cost ($EAC$):</strong> $\text{Estimate at Completion (EAC)} = \frac{\text{Budget at Completion (BAC)}}{CPI}$.</li>
+</ul></div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 5" data-priority="HIGH" data-category="Definition-Based, Theory" data-marks="3 / 4 / 7" data-search="define the term 'scope creep'. explain the causes of scope creep in detail and describe the purpose of the change control process. scope creep & change control process unit 5">
+        <div class="q-meta">
+          <strong>Unit 5</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Definition-Based, Theory &middot; Asked: W21 (Q5a OR), W22 (Q3b), S23 (Q5a), W23 (Q5b OR), W24 (Q5c OR), S26 (Q5c) &middot; Total Appearances: 6 (Exact: 3, Conceptual: 6)
+        </div>
+        <h3 class="q-title">Define the term 'Scope Creep'. Explain the causes of scope creep in detail and describe the purpose of the Change Control Process.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Suppose you hire a tailor to stitch a basic kurta, and over three visits you casually say, <em>'Add embroidery on the collar, add side pockets, and line it with silk'</em>—without increasing the deadline or payment. That uncontrolled, gradual expansion of project requirements without adjusting time, cost, or resources is called <strong>Scope Creep</strong>.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Main Causes of Scope Creep:</strong> Ambiguous initial requirements/WBS, direct informal requests from client to engineers ('gold plating'), lack of a formal change control board, poor stakeholder communication, and evolving market/regulatory conditions.<br><strong>Change Control Process:</strong> Every change request must be logged in writing, evaluated for impact on Time/Cost/Quality, approved or rejected by a Change Control Board (CCB), and reflected in updated baselines.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Definition of Scope Creep:</strong><br>
+<strong>Scope creep</strong> refers to the uncontrolled, continuous, or unauthorized expansion of a project's scope (adding features, tasks, or requirements) after the project has begun, without corresponding adjustments to time, cost, or resources.<br>
+<strong>2. Major Causes of Scope Creep:</strong>
+<ul>
+  <li><strong>Poorly Defined Initial Scope:</strong> Vague project charters and incomplete Work Breakdown Structures leave room for differing interpretations.</li>
+  <li><strong>Lack of a Formal Change Control Process:</strong> Allowing clients or managers to request informal add-ons verbally without impact evaluation.</li>
+  <li><strong>"Gold Plating" by Team Members:</strong> Engineers adding unrequested extra features to impress the client.</li>
+  <li><strong>Weak Project Manager Authority:</strong> Inability to say "no" or negotiate timeline/budget extensions when new demands arise.</li>
+  <li><strong>Changing Business or Regulatory Needs:</strong> Mid-project shifts in market conditions or government standards.</li>
+</ul>
+<strong>3. Purpose of Change Control Process:</strong><br>
+A formal change control system ensures that all proposed scope modifications are documented via Change Requests, analyzed for cost/schedule/risk impact, reviewed by a <strong>Change Control Board (CCB)</strong>, and implemented only after formal baseline revision.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 5" data-priority="HIGH" data-category="Theory, Difference Between" data-marks="3 / 4 / 7" data-search="explain the objectives and types of project evaluation (pre-project, ongoing, post-project). differentiate between financial audits and project audits, and explain the steps of a project audit. project evaluation (pre-project, ongoing, post-project) & project auditing unit 5">
+        <div class="q-meta">
+          <strong>Unit 5</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Difference Between &middot; Asked: W21 (Q4a OR, Q4b OR), S22 (Q3a OR, Q3b OR), W22 (Q4b), S23 (Q5a OR, Q5b OR), W23 (Q4a OR, Q5a), S24 (Q4b OR), W24 (Q3b, Q3b OR), S25 (Q4b, Q4c OR), S26 (Q5a OR, Q5b OR) &middot; Total Appearances: 10 (Exact: 3, Conceptual: 10)
+        </div>
+        <h3 class="q-title">Explain the objectives and types of Project Evaluation (Pre-project, Ongoing, Post-project). Differentiate between Financial Audits and Project Audits, and explain the steps of a Project Audit.</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Think of a <strong>Financial Audit</strong> as checking whether the receipts and bank statements balance honestly. A <strong>Project Audit</strong> goes much wider—it checks the health of the whole project: Is the technical design sound? Is the schedule realistic? Are team morale and client satisfaction healthy?</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Types of Evaluation:</strong> Pre-project (feasibility/selection), Ongoing (mid-course health checks), and Post-project (terminal evaluation &amp; lessons learned).<br><strong>Steps of Project Audit:</strong> (1) Initiation and Staffing, (2) Data Collection and Analysis, (3) Reporting (Audit Report contents: current status, future status, critical management issues, risk analysis, recommendations), and (4) Termination of the Audit.</div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Objectives &amp; Types of Project Evaluation:</strong><br>
+Project evaluation assesses whether a project is delivering its intended strategic, technical, and financial value.<br>
+<ul>
+  <li><strong>Pre-Project Evaluation:</strong> Conducted prior to approval to verify technical, financial, and market feasibility.</li>
+  <li><strong>Ongoing (Formative) Evaluation:</strong> Performed during execution to detect schedule/cost deviations and guide corrective decisions.</li>
+  <li><strong>Post-Project (Summative) Evaluation:</strong> Conducted after completion to compare actual outcomes against original goals and capture lessons learned.</li>
+</ul>
+<strong>2. Difference Between Financial Audit and Project Audit (GTU Summer 2026 Q5b OR):</strong>
+<table>
+  <tr><th>Parameter</th><th>Financial Audit</th><th>Project Audit</th></tr>
+  <tr><td><strong>Primary Focus</strong></td><td>Accuracy of accounting records, vouchers, and legal compliance.</td><td>Overall project health: scope, schedule, cost, technical quality, and team dynamics.</td></tr>
+  <tr><td><strong>Orientation</strong></td><td>Backward-looking (verifies historical financial transactions).</td><td>Both backward- and forward-looking (identifies future risks and corrective steps).</td></tr>
+  <tr><td><strong>Conducted By</strong></td><td>Certified accountants / internal financial auditors.</td><td>Independent multidisciplinary project audit team.</td></tr>
+  <tr><td><strong>Output</strong></td><td>Financial certification / compliance report.</td><td>Project Audit Report with management recommendations.</td></tr>
+</table>
+<strong>3. Steps of a Project Audit:</strong> (1) <em>Audit Initiation &amp; Staffing</em> (define scope and select independent auditors), (2) <em>Data Collection &amp; Analysis</em> (review baseline plans, EVA records, and interview team/client), (3) <em>Audit Reporting</em> (document current status, future forecast, critical issues, and recommendations), and (4) <em>Audit Closure</em>.</div>
+        </div>
+      </article>
+
+      <article class="q-block" data-unit="Unit 5" data-priority="HIGH" data-category="Theory, Definition-Based" data-marks="3 / 4 / 7" data-search="explain the different factors considered for terminating a project and the four types of project termination (extinction, addition, integration, starvation). project termination: factors considered & types of project termination unit 5">
+        <div class="q-meta">
+          <strong>Unit 5</strong> &middot; 3 / 4 / 7 Marks &middot; <span class="badge badge-high">HIGH Priority</span> &middot; Theory, Definition-Based &middot; Asked: W21 (Q4c OR), W22 (Q4b OR), S23 (Q5c OR), W23 (Q2c OR), S24 (Q4b), W24 (Q3a OR), S25 (Q4a, Q4c), S26 (Q5c OR) &middot; Total Appearances: 8 (Exact: 3, Conceptual: 8)
+        </div>
+        <h3 class="q-title">Explain the different factors considered for terminating a project and the four types of project termination (Extinction, Addition, Integration, Starvation).</h3>
+        <div class="teach-block">
+          <span class="teach-label">A. Understand the Concept (Beginner Intuition)</span>
+          <div>Ending a project properly is just as important as starting it. Sometimes a project ends because it succeeded; sometimes it must be killed early because the market changed or costs spiraled out of control. Mantel &amp; Meredith define <strong>four distinct ways</strong> a project ends.</div>
+        </div>
+        <div class="teach-block">
+          <span class="teach-label">B. Detailed Step-by-Step Explanation</span>
+          <div><strong>Four Types of Project Termination:</strong><ol><li><strong>Termination by Extinction:</strong> The project stops completely—either because it succeeded (handover complete) or failed (cancelled due to obsolescence/overrun).</li><li><strong>Termination by Addition:</strong> A successful project is institutionalized into the parent company as a brand-new permanent division or subsidiary.</li><li><strong>Termination by Integration:</strong> The project's people, equipment, and deliverables are absorbed into existing functional departments of the parent organization.</li><li><strong>Termination by Starvation:</strong> Slow death by cutting the project's budget and resources to zero without formally admitting failure (often used for 'Sacred Cow' projects).</li></ol></div>
+        </div>
+        <div class="exam-answer">
+          <span class="exam-answer-header">C. Exam-Ready Answer (Reproduce in GTU Exam)</span>
+          <div><strong>1. Factors Considered for Terminating a Project:</strong>
+<ul>
+  <li><strong>Technical Factors:</strong> Achievement of technical objectives, or discovery of insurmountable technical hurdles/obsolescence.</li>
+  <li><strong>Economic / Financial Factors:</strong> Budget overruns exceeding expected ROI, or sudden increases in capital/operating costs.</li>
+  <li><strong>Market &amp; Strategic Factors:</strong> Loss of market demand, competitor breakthroughs, or shifts in corporate strategy.</li>
+  <li><strong>Schedule &amp; Resource Factors:</strong> Severe delays making the deliverable miss its market window, or urgent need to reallocate scarce resources to higher-priority projects.</li>
+</ul>
+<strong>2. Four Types of Project Termination:</strong>
+<ol>
+  <li><strong>Termination by Extinction:</strong> The project ceases to exist either due to successful completion and client handover, or formal cancellation due to failure/unviability.</li>
+  <li><strong>Termination by Addition:</strong> A successful project is converted into a permanent, standalone department or business unit within the parent organization.</li>
+  <li><strong>Termination by Integration:</strong> Project personnel, assets, and outputs are distributed and merged into existing functional departments of the parent firm.</li>
+  <li><strong>Termination by Starvation:</strong> Instead of formal cancellation, management gradually cuts the project's budget and manpower until activity stops completely.</li>
+</ol></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: UNIT-WISE STUDY & QUICK REVISION -->
+  <section id="unit-study" class="section">
+    <h2>3. Unit-wise Syllabus Breakdown &amp; Quick Revision Sheets</h2>
+    <p>Systematic unit-by-unit roadmap mapped strictly to <strong>BE05000481 (w.e.f. 2025–26)</strong>, followed by rapid revision checklists for each unit.</p>
+
+    <div class="revision-box">
+      <h3>Unit 1 Quick Revision: Project Management Fundamentals (8 Hrs | 11 Unique Qs | 39 Appearances)</h3>
+      <ul>
+        <li><strong>Syllabus Topics:</strong> Definition of project, Project Management vs. General Management, Three goals of project, Life cycle of projects, Selecting projects to meet organizational goals, Confronting Uncertainty, Project portfolio process, Approach to Project Formulation, Characteristics of projects &amp; PM, Projects in contemporary organizations.</li>
+        <li><strong>Essential Definitions:</strong> <em>Project</em> = temporary endeavor creating a unique product/service/result. <em>Triple Constraint</em> = Scope/Performance, Time, Cost.</li>
+        <li><strong>Key Frameworks:</strong> 8 Steps of Project Portfolio Process (Council &rarr; Categories/Criteria &rarr; Collect Data &rarr; Resource Availability &rarr; Reduce Set &rarr; Prioritize &rarr; Select/Reserve &rarr; Implement); S-Type vs. J-Type life cycle curves; Non-numeric selection (Sacred Cow, Operating Necessity, Competitive Necessity).</li>
+        <li><strong>Most Repeated Qs:</strong> Project Mgmt vs. General Mgmt (6x), Project Portfolio Process (5x), Project Life Cycle (5x), Project Formulation Stages (3x).</li>
+      </ul>
+    </div>
+
+    <div class="revision-box">
+      <h3>Unit 2 Quick Revision: Organizing &amp; Planning the Project (12 Hrs | 16 Unique Qs | 53 Appearances)</h3>
+      <ul>
+        <li><strong>Syllabus Topics:</strong> PM's Roles &amp; Responsibility to project, Selection of PM, Cross-functional team, Dedicated/Pure, Influence &amp; Matrix organization (advantages/disadvantages), Fitting projects into parent org, Work Breakdown Structure (WBS), Integration of org &amp; WBS, Responsibility Matrix (RACI), Contents of a project plan, Planning process ("Nuts &amp; Bolts"), Multidisciplinary Teams.</li>
+        <li><strong>Essential Definitions:</strong> <em>WBS</em> = deliverable-oriented hierarchical decomposition down to Work Packages (100% Rule). <em>RACI</em> = Responsible, Accountable (only 1 per task), Consulted, Informed.</li>
+        <li><strong>Key Frameworks:</strong> 3 Pillars of PM Responsibility (Parent Org, Project/Client, Team); 4 PM Selection Criteria (Credibility, Sensitivity, Leadership/Ethics, Stress Tolerance); Functional vs. Pure Project vs. Matrix Org structures.</li>
+        <li><strong>Most Repeated Qs:</strong> WBS &amp; Gozinto Tree (11x), PM Roles &amp; Responsibilities (7x), Project Planning Process &amp; Plan Contents (6x), Organizational Structures (4x).</li>
+      </ul>
+    </div>
+
+    <div class="revision-box">
+      <h3>Unit 3 Quick Revision: Budgeting the Project (6 Hrs | 12 Unique Qs | 36 Appearances)</h3>
+      <ul>
+        <li><strong>Syllabus Topics:</strong> Methods of budgeting, Cost estimating, Improving Cost Estimates, Budget Uncertainty and risk management.</li>
+        <li><strong>Key Formulas:</strong> Learning Curve $T_n = T_1 \cdot n^b$ where $b = \frac{\ln(r)}{\ln 2}$; FMEA Risk Priority Number $\text{RPN} = \text{Severity} \times \text{Likelihood} \times \text{Detectability}$; Expected Monetary Value $\text{EMV} = \sum (P_i \times \text{Impact}_i)$.</li>
+        <li><strong>Key Distinctions:</strong> Top-Down Budgeting (fast, aggregate accuracy, low team buy-in) vs. Bottom-Up Budgeting (WBS-based, high accuracy, high buy-in, time-consuming).</li>
+        <li><strong>Most Repeated Qs:</strong> Top-Down vs. Bottom-Up Budgeting (8x), Budget Uncertainty &amp; Causes of Budget Change (6x), Quantitative Risk / FMEA (4x).</li>
+      </ul>
+    </div>
+
+    <div class="revision-box">
+      <h3>Unit 4 Quick Revision: Project Network Theory (12 Hrs | 17 Unique Qs | 52 Appearances)</h3>
+      <ul>
+        <li><strong>Syllabus Topics:</strong> Gantt chart, Milestone chart, Network techniques (PERT and CPM), AON and AOA representation, three-time estimates, Probability distributions for time computation, Probability of project completion, Early/Late start schedules, Extensions to PERT/CPM, Project Simulation, Resource allocation, Resource loading and leveling, Constrained resource scheduling, Multi-project scheduling, Crashing a project.</li>
+        <li><strong>Key Formulas:</strong> PERT Expected Time $t_e = \frac{t_o + 4t_m + t_p}{6}$, Variance $\sigma^2 = \left(\frac{t_p - t_o}{6}\right)^2$, $Z = \frac{T_s - T_e}{\sigma_{\text{cp}}}$. Total Float $= LS - ES$. Cost Slope $= \frac{\text{Crash Cost} - \text{Normal Cost}}{\text{Normal Time} - \text{Crash Time}}$.</li>
+        <li><strong>Key Rules:</strong> Fulkerson's Rule ($i &lt; j$); Forward pass takes MAX at merges; Backward pass takes MIN at bursts; Crash only Critical Path activities with lowest Cost Slope.</li>
+        <li><strong>Most Repeated Qs:</strong> Resource Loading &amp; Leveling (11x), PERT vs. CPM &amp; Fulkerson's Rule (10x), Gantt Chart &amp; Limitations (6x), CPM Network &amp; Crashing Numericals (8x).</li>
+      </ul>
+    </div>
+
+    <div class="revision-box">
+      <h3>Unit 5 Quick Revision: Monitoring &amp; Controlling the Project (7 Hrs | 12 Unique Qs | 36 Appearances)</h3>
+      <ul>
+        <li><strong>Syllabus Topics:</strong> Plan-monitor-control cycle, Data collection and reporting, Earned Value Analysis, Abandonment Analysis, Project control, Designing the control system, Scope creep and change control, Project Evaluation, Auditing and Project Termination.</li>
+        <li><strong>Key Formulas (EVA):</strong> $CV = EV - AC$; $SV = EV - PV$; $CPI = EV / AC$; $SPI = EV / PV$; $EAC = BAC / CPI$.</li>
+        <li><strong>Key Classifications:</strong> 3 Control Types (Cybernetic, Go/No-Go, Post-Control); 3 Evaluation Types (Pre-project, Ongoing, Post-project); 4 Termination Types (Extinction, Addition, Integration, Starvation).</li>
+        <li><strong>Most Repeated Qs:</strong> Project Evaluation &amp; Auditing (10x), Plan-Monitor-Control &amp; Data Reporting (10x), Project Termination (8x), Earned Value Chart (7x), Scope Creep (6x).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LAST-MINUTE HIGH-PRIORITY REVISION -->
+  <section id="important" class="section">
+    <h2>4. Last-Minute High-Priority Exam Checklist</h2>
+    <p>If you have limited revision time before the GTU examination, master these highest-yield items first. (Note: Priority reflects historical PYQ frequency and syllabus weightage, not a guarantee of appearance.)</p>
+
+    <h3>Top 12 Must-Prepare Theory &amp; Diagram Questions</h3>
+    <ol>
+      <li><strong>Differentiate between Project Management and General Management</strong> (Unit 1 — 4/7 Marks)</li>
+      <li><strong>Explain the Project Portfolio Process (8 steps) &amp; Project Life Cycle (S-type vs. J-type)</strong> (Unit 1 — 7 Marks)</li>
+      <li><strong>Explain Work Breakdown Structure (WBS), its characteristics, forms (Gozinto Tree), and steps</strong> (Unit 2 — 7 Marks)</li>
+      <li><strong>Explain Roles &amp; Responsibilities of a Project Manager and PM Selection Criteria</strong> (Unit 2 — 7 Marks)</li>
+      <li><strong>Compare Functional, Pure Project, and Matrix Organizational Structures with diagrams</strong> (Unit 2 — 7 Marks)</li>
+      <li><strong>Differentiate between Top-Down and Bottom-Up Budgeting &amp; discuss Budget Uncertainty</strong> (Unit 3 — 4/7 Marks)</li>
+      <li><strong>Explain FMEA (RPN) and Quantitative Risk Analysis (EMV, Monte Carlo Simulation)</strong> (Unit 3/4 — 4/7 Marks)</li>
+      <li><strong>Differentiate between PERT and CPM, explain Fulkerson's Rule, and Gantt Chart limitations</strong> (Unit 4 — 4/7 Marks)</li>
+      <li><strong>Explain Resource Loading, Resource Leveling, and Consequences of Resource Overloading</strong> (Unit 4 — 7 Marks)</li>
+      <li><strong>Draw and explain the Earned Value Chart (PV, EV, AC, CV, SV, CPI, SPI, EAC)</strong> (Unit 5 — 4/7 Marks)</li>
+      <li><strong>Define Scope Creep, explain its causes, and describe the Change Control Process</strong> (Unit 5 — 7 Marks)</li>
+      <li><strong>Explain Project Audit steps (vs. Financial Audit) and 4 Types of Project Termination</strong> (Unit 5 — 7 Marks)</li>
+    </ol>
+
+    <h3>Essential Formulas Sheet for Numericals</h3>
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>Formula</th><th>Exam Tip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>PERT Time &amp; Variance</strong></td><td>$t_e = \frac{t_o + 4t_m + t_p}{6}$, &nbsp; $\sigma^2 = \left(\frac{t_p - t_o}{6}\right)^2$</td><td>Sum $\sigma^2$ only along the Critical Path to find $\sigma_{\text{cp}}$.</td></tr>
+        <tr><td><strong>Network Crashing</strong></td><td>$\text{Cost Slope} = \frac{\text{Crash Cost} - \text{Normal Cost}}{\text{Normal Time} - \text{Crash Time}}$</td><td>Crash only Critical Path tasks with minimum Cost Slope; check for parallel critical paths!</td></tr>
+        <tr><td><strong>Earned Value Analysis</strong></td><td>$CV = EV - AC$, &nbsp; $SV = EV - PV$, &nbsp; $CPI = \frac{EV}{AC}$, &nbsp; $SPI = \frac{EV}{PV}$, &nbsp; $EAC = \frac{BAC}{CPI}$</td><td>Always put <strong>EV first</strong> in both variance and index formulas!</td></tr>
+        <tr><td><strong>Learning Curve</strong></td><td>$T_n = T_1 \cdot n^b$, &nbsp; $b = \frac{\ln(\text{Learning Rate})}{\ln 2}$</td><td>$b$ is always negative (e.g., 80% learning curve $\implies b = -0.3219$).</td></tr>
+        <tr><td><strong>FMEA Risk Score</strong></td><td>$\text{RPN} = \text{Severity} \times \text{Likelihood} \times \text{Detectability}$</td><td>Each factor scored 1–10; max RPN = 1000.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 5: EXCLUDED QUESTIONS -->
+  <section id="excluded" class="section">
+    <h2>5. Excluded PYQ Questions (Not in Latest BE05000481 Syllabus)</h2>
+    <p>Per strict syllabus-mapping rules, the following questions appeared in the older <strong>3171506</strong> question papers (which included Goldratt's Critical Chain Project Management and textbook behavioral topics) but are <strong>excluded</strong> from the latest <strong>BE05000481 (w.e.f. 2025–26)</strong> syllabus. Solutions are intentionally omitted so you do not waste precious exam preparation time on out-of-syllabus topics.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Paper Year &amp; Q.No.</th>
+          <th>Exact Original Question Wording</th>
+          <th>Marks</th>
+          <th>Old-Syllabus Topic</th>
+          <th>Reason for Exclusion from BE05000481</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Summer 2025</strong><br>Q.5 (a)</td>
+          <td>Define: (1) Project buffer (2) Feeding buffer (3) Resource buffer</td>
+          <td>03</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>Goldratt's Critical Chain and CCPM buffers are removed from BE05000481 Unit 4.</td>
+        </tr>
+        <tr>
+          <td><strong>Summer 2025</strong><br>Q.5 (c) OR</td>
+          <td>Explain Goldratt's critical chain.</td>
+          <td>07</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>Critical Chain Project Management is not listed in BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter 2024</strong><br>Q.4 (b) OR</td>
+          <td>What is Goldratt's critical chain in project management?</td>
+          <td>04</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>Critical Chain Project Management is excluded in BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Summer 2024</strong><br>Q.5 (a) OR</td>
+          <td>What is meant by the term "student syndrome"?</td>
+          <td>03</td>
+          <td>Critical Chain Behavioral Factors</td>
+          <td>Student syndrome (CCPM behavioral concept) is not part of BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter 2023</strong><br>Q.4 (c)</td>
+          <td>Describe with details Goldratt's critical chain</td>
+          <td>07</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>Critical Chain Project Management is excluded in BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Summer 2023</strong><br>Q.4 (a) OR</td>
+          <td>Explain the terms (1) Project buffer (2) Feeding buffer (3) Recourse buffer</td>
+          <td>03</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>CCPM buffers are excluded from BE05000481 Unit 4.</td>
+        </tr>
+        <tr>
+          <td><strong>Summer 2023</strong><br>Q.2 (c)</td>
+          <td>Write a short note on Project management as a Profession.</td>
+          <td>07</td>
+          <td>Career / Professionalization of PM</td>
+          <td>Not listed as a syllabus topic in BE05000481 Unit 1 or Unit 2.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter 2022</strong><br>Q.5 (b) OR</td>
+          <td>What is meant by Goldratt's critical chain. How does it work?</td>
+          <td>04</td>
+          <td>Critical Chain Project Management (CCPM)</td>
+          <td>Critical Chain Project Management is excluded in BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter 2022</strong><br>Q.1 (b)</td>
+          <td>Contrast win-lose negotiation with win-win negotiation and explain why the latter is so important in project management.</td>
+          <td>04</td>
+          <td>Conflict &amp; Negotiation Styles</td>
+          <td>Formal win-win vs. win-lose negotiation theory is not listed in BE05000481.</td>
+        </tr>
+        <tr>
+          <td><strong>Winter 2022</strong><br>Q.2 (a)</td>
+          <td>What is meant by "micromanagement"? Why is it undesirable?</td>
+          <td>03</td>
+          <td>Leadership / Managerial Pitfalls</td>
+          <td>Not explicitly included in BE05000481 syllabus topics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<script>
+  function showTab(sectionId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterQuestions() {
+    const search = document.getElementById('searchInput').value.toLowerCase().trim();
+    const unit = document.getElementById('unitFilter').value;
+    const priority = document.getElementById('priorityFilter').value;
+    const category = document.getElementById('categoryFilter').value;
+    const marks = document.getElementById('marksFilter').value;
+
+    document.querySelectorAll('.q-block').forEach(block => {
+      const bUnit = block.getAttribute('data-unit');
+      const bPrio = block.getAttribute('data-priority');
+      const bCat = block.getAttribute('data-category');
+      const bMarks = block.getAttribute('data-marks');
+      const bText = block.innerText.toLowerCase();
+
+      const matchSearch = !search || bText.includes(search);
+      const matchUnit = (unit === 'ALL') || (bUnit === unit);
+      const matchPrio = (priority === 'ALL') || (bPrio === priority);
+      const matchCat = (category === 'ALL') || bCat.includes(category);
+      const matchMarks = (marks === 'ALL') || bMarks.includes(marks);
+
+      block.style.display = (matchSearch && matchUnit && matchPrio && matchCat && matchMarks) ? 'block' : 'none';
+    });
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('unitFilter').value = 'ALL';
+    document.getElementById('priorityFilter').value = 'ALL';
+    document.getElementById('categoryFilter').value = 'ALL';
+    document.getElementById('marksFilter').value = 'ALL';
+    filterQuestions();
+  }
+</script>
+</body>
+</html>
